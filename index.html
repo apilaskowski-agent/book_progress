@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Book Progress | Reading & Audiobook Tracker</title>
   <meta name="description" content="Personal reading and audiobook analytics dashboard.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="favicon.svg">
   <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 </head>
@@ -17,6 +19,7 @@
         <p class="logo-subtitle">Reading & Audiobook Tracker</p>
       </div>
       <div class="header-right">
+        <span class="badge-sync" id="last-updated">Updated: Loading...</span>
         <button id="theme-toggle" class="btn-icon" aria-label="Toggle theme">
           <span class="theme-icon">🌙</span>
         </button>
@@ -95,6 +98,16 @@
           </div>
           <div class="canvas-wrapper canvas-donut">
             <canvas id="formatChart"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <h3 class="chart-card-title">🌐 Languages</h3>
+            <span class="chart-card-subtitle">Books read / listened by language</span>
+          </div>
+          <div class="canvas-wrapper canvas-donut">
+            <canvas id="languageChart"></canvas>
           </div>
         </div>
       </div>
