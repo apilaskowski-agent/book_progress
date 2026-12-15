@@ -39,5 +39,26 @@
     ],
     "cover_url": "https://covers.openlibrary.org/b/id/11616222-M.jpg",
     "notes": "Read by Lynn Redgrave"
+  },
+  {
+    "id": "dzieci-ruiny",
+    "title": "Dzieci ruiny",
+    "author": "Adrian Tchaikovsky",
+    "format": "book",
+    "status": "finished",
+    "start_date": "2026-11-19",
+    "end_date": "2026-12-15",
+    "pages": 620,
+    "audio_length_minutes": null,
+    "word_count": null,
+    "language": "Polish",
+    "rating": null,
+    "genres": [
+      "Sci-Fi",
+      "Space Opera",
+      "First Contact"
+    ],
+    "cover_url": "https://vesper.pl/1648-default_md/dzieci-ruin-adrian-tchaikovsky-oprawa-twarda.jpg",
+    "notes": "Dzieci czasu #2 (Wydawnictwo Vesper, ISBN 978-83-8408-046-7)"
   }
 ]
