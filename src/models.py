@@ -19,6 +19,7 @@ BookFormat = Literal["book", "audiobook"]
 _ISBN_CLEAN_RE = re.compile(r"[\s-]+")
 _ISBN10_RE = re.compile(r"^\d{9}[\dXx]$")
 _ISBN13_RE = re.compile(r"^\d{13}$")
+_ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
 def format_duration(minutes: Optional[int]) -> Optional[str]:
@@ -40,12 +41,12 @@ def is_valid_isbn(isbn: str) -> bool:
 
 
 def _parse_iso_date(value: Optional[str], field_name: str, book_id: str) -> date:
-    if not value or not isinstance(value, str):
-        raise ValueError(f"Book '{book_id}' missing valid '{field_name}' (YYYY-MM-DD)")
+    if not value or not isinstance(value, str) or not _ISO_DATE_RE.fullmatch(value):
+        raise ValueError(f"Book '{book_id}' invalid '{field_name}'={value!r}: expected zero-padded YYYY-MM-DD")
     try:
         return datetime.strptime(value, "%Y-%m-%d").date()
     except ValueError as exc:
-        raise ValueError(f"Book '{book_id}' invalid '{field_name}'='{value}': expected YYYY-MM-DD") from exc
+        raise ValueError(f"Book '{book_id}' invalid calendar date '{field_name}'='{value}'") from exc
 
 
 @dataclass

@@ -3,7 +3,9 @@
 const DAY_MS = 86_400_000;
 const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const DONUT_PALETTE = ['#38bdf8', '#a855f7', '#10b981', '#f59e0b', '#ec4899', '#6366f1'];
-const FALLBACK_COVER = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="65" height="95" viewBox="0 0 65 95"><rect width="65" height="95" fill="%23334155"/><text x="32" y="50" font-size="20" fill="%2394a3b8" text-anchor="middle" dominant-baseline="middle">📚</text></svg>';
+const FALLBACK_COVER = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="65" height="95" viewBox="0 0 65 95"><rect width="65" height="95" fill="#334155"/><text x="32" y="50" font-size="20" fill="#94a3b8" text-anchor="middle" dominant-baseline="middle">📚</text></svg>'
+);
 
 const appState = {
   books: [],
@@ -372,13 +374,12 @@ function createBookCard(b) {
     ['Language', escapeHtml(b.language || 'English')]
   ].filter(Boolean);
 
-  const coverSrc = b.cover_url ? escapeHtml(b.cover_url) : FALLBACK_COVER;
   const card = document.createElement('div');
   card.className = 'book-card';
   card.innerHTML = `
     <div class="book-main">
       <div class="book-cover-wrap">
-        <img class="book-cover" src="${coverSrc}" alt="${escapeHtml(b.title)}" loading="lazy">
+        <img class="book-cover" loading="lazy">
       </div>
       <div class="book-info">
         <div class="book-top">
@@ -406,7 +407,10 @@ function createBookCard(b) {
     </div>
   `;
 
-  card.querySelector('.book-cover').addEventListener('error', (e) => {
+  const coverImg = card.querySelector('.book-cover');
+  coverImg.alt = b.title;
+  coverImg.src = b.cover_url || FALLBACK_COVER;
+  coverImg.addEventListener('error', (e) => {
     e.currentTarget.src = FALLBACK_COVER;
   }, { once: true });
 

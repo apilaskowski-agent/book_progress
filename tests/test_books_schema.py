@@ -73,6 +73,12 @@ class TestBooksSchema(unittest.TestCase):
         with self.assertRaises(ValueError):
             Book(**{**base, "end_date": "2026-05-01"}).validate()
 
+        # Non-zero-padded ISO dates must be rejected
+        with self.assertRaises(ValueError):
+            Book(**{**base, "start_date": "2026-5-10"}).validate()
+        with self.assertRaises(ValueError):
+            Book(**{**base, "end_date": "2026-05-9"}).validate()
+
         # Print book with neither pages nor word_count
         with self.assertRaises(ValueError):
             Book(**{**base, "pages": None, "word_count": None}).validate()
@@ -148,6 +154,8 @@ class TestBooksSchema(unittest.TestCase):
             js = f.read()
         self.assertIn("fetch('books.json')", js)
         self.assertNotIn("data.json", js)
+        self.assertIn("encodeURIComponent(", js)
+        self.assertIn("coverImg.src = b.cover_url || FALLBACK_COVER;", js)
 
 
 if __name__ == "__main__":

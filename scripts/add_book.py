@@ -32,7 +32,7 @@ def slugify(text: str) -> str:
     """Normalize Unicode/Polish text into a clean ASCII URL/ID slug."""
     normalized = unicodedata.normalize("NFKD", text.translate(_POLISH_MAP))
     ascii_text = normalized.encode("ascii", "ignore").decode("ascii").lower().strip()
-    ascii_text = re.sub(r"[^a-z0-9\s-]", "", ascii_text)
+    ascii_text = re.sub(r"[^a-z0-9\s_-]", "", ascii_text)
     ascii_text = re.sub(r"[\s_-]+", "-", ascii_text)
     return ascii_text.strip("-")
 
@@ -147,6 +147,20 @@ def fetch_open_library_metadata(
     return meta
 
 
+def _is_valid_image_bytes(payload: bytes, content_type: Optional[str] = None) -> bool:
+    """Verify payload matches common image magic bytes and is not HTML/text error output."""
+    if not payload or len(payload) < 12:
+        return False
+    if content_type and not content_type.lower().strip().startswith(("image/", "application/octet-stream")):
+        return False
+    return (
+        payload.startswith(b"\xff\xd8\xff")  # JPEG
+        or payload.startswith(b"\x89PNG\r\n\x1a\n")  # PNG
+        or payload.startswith((b"GIF87a", b"GIF89a"))  # GIF
+        or (payload[:4] == b"RIFF" and payload[8:12] == b"WEBP")  # WebP
+    )
+
+
 def cache_cover_image(cover_url: Optional[str], book_id: str, data_path: str) -> Optional[str]:
     """Download remote cover thumbnail into <docs_dir>/covers/<book_id>.jpg."""
     if not cover_url:
@@ -163,15 +177,35 @@ def cache_cover_image(cover_url: Optional[str], book_id: str, data_path: str) ->
     try:
         req = urllib.request.Request(cover_url, headers={"User-Agent": "Mozilla/5.0"})
         with urllib.request.urlopen(req, timeout=10) as resp:
+            headers = getattr(resp, "headers", None)
+            content_type = headers.get("Content-Type") if headers else None
             payload = resp.read()
-            if payload:
-                with open(dest_path, "wb") as f:
-                    f.write(payload)
-                return rel_path
+            if not _is_valid_image_bytes(payload, content_type):
+                print(f"[WARN] Rejected non-image response from {cover_url} (Content-Type: {content_type})")
+                return None
+            with open(dest_path, "wb") as f:
+                f.write(payload)
+            return rel_path
     except Exception as exc:
         print(f"[WARN] Could not cache cover from {cover_url}: {exc}")
 
     return cover_url
+
+
+def _allocate_next_reread_id(base_id: str, existing_books: List[Book]) -> str:
+    """Allocate next numeric re-read ID (<base_id>-N) without prefix collisions or gap overwrites."""
+    suffix_re = re.compile(rf"^{re.escape(base_id)}-(\d+)$")
+    suffixes = []
+    for b in existing_books:
+        if b.id == base_id:
+            suffixes.append(1)
+        else:
+            m = suffix_re.fullmatch(b.id)
+            if m:
+                suffixes.append(int(m.group(1)))
+    if not suffixes:
+        return base_id
+    return f"{base_id}-{max(suffixes) + 1}"
 
 
 def add_or_update_book(
@@ -217,21 +251,14 @@ def add_or_update_book(
     existing_books = load_books(data_path) if os.path.exists(data_path) else []
 
     base_id = book_id or slugify(final_title)
-    matching = [b for b in existing_books if b.id == base_id or b.id.startswith(f"{base_id}-")]
     target_id = base_id
 
-    if reread:
-        target_id = f"{base_id}-{len(matching) + 1}"
-    elif matching and not book_id:
+    if reread and not book_id:
+        target_id = _allocate_next_reread_id(base_id, existing_books)
+    elif not book_id:
         exact = next((b for b in existing_books if b.id == base_id), None)
         if exact and exact.start_date != final_start:
-            target_id = f"{base_id}-{len(matching) + 1}"
-
-    final_cover = (
-        cache_cover_image(raw_cover, target_id, data_path)
-        if (download_cover and not dry_run and raw_cover)
-        else raw_cover
-    )
+            target_id = _allocate_next_reread_id(base_id, existing_books)
 
     book = Book(
         id=target_id,
@@ -247,7 +274,7 @@ def add_or_update_book(
         language=language or "English",
         rating=rating,
         genres=final_genres,
-        cover_url=final_cover,
+        cover_url=raw_cover,
         notes=notes,
     )
     book.validate()
@@ -255,6 +282,9 @@ def add_or_update_book(
     if dry_run:
         print(json.dumps(book.to_record(), indent=2, ensure_ascii=False))
         return book
+
+    if download_cover and raw_cover:
+        book.cover_url = cache_cover_image(raw_cover, target_id, data_path)
 
     replaced = False
     for idx, item in enumerate(existing_books):
@@ -296,7 +326,11 @@ def main() -> None:
     if not args.title and not args.isbn:
         parser.error("Provide either a title or --isbn.")
 
-    audio_mins = parse_audio_duration(args.audio) if args.audio else None
+    audio_mins = None
+    if args.audio is not None:
+        audio_mins = parse_audio_duration(args.audio)
+        if audio_mins is None:
+            parser.error(f"Invalid --audio duration '{args.audio}'. Expected e.g. '8h 44m', '8.5h', or '524m'.")
     genres_list = [g.strip() for g in args.genres.split(",") if g.strip()] if args.genres else None
 
     add_or_update_book(
