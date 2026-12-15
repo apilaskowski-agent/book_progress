@@ -1,9 +1,9 @@
 {
   "kpis": {
-    "total_finished_books": 2,
-    "total_print_books": 1,
+    "total_finished_books": 3,
+    "total_print_books": 2,
     "total_audiobooks": 1,
-    "total_pages_read": 0,
+    "total_pages_read": 620,
     "total_audio_minutes": 280,
     "total_audio_hours_formatted": "4h 40m",
     "total_words_read": 260000,
@@ -12,10 +12,10 @@
   "yearly_stats": [
     {
       "year": 2026,
-      "total_books": 2,
-      "books_count": 1,
+      "total_books": 3,
+      "books_count": 2,
       "audiobooks_count": 1,
-      "pages_read": 0,
+      "pages_read": 620,
       "audio_minutes": 280,
       "audio_hours_formatted": "4h 40m",
       "words_read": 260000,
@@ -78,11 +78,45 @@
             "total": 280,
             "days": 2
           }
+        },
+        {
+          "id": "dzieci-ruiny",
+          "title": "Dzieci ruiny",
+          "author": "Adrian Tchaikovsky",
+          "format": "book",
+          "status": "finished",
+          "start_date": "2026-11-19",
+          "end_date": "2026-12-15",
+          "pages": 620,
+          "audio_length_minutes": null,
+          "audio_duration_formatted": null,
+          "word_count": null,
+          "estimated_word_count": null,
+          "language": "Polish",
+          "rating": null,
+          "genres": [
+            "Sci-Fi",
+            "Space Opera",
+            "First Contact"
+          ],
+          "cover_url": "https://vesper.pl/1648-default_md/dzieci-ruin-adrian-tchaikovsky-oprawa-twarda.jpg",
+          "notes": "Dzieci czasu #2 (Wydawnictwo Vesper, ISBN 978-83-8408-046-7)",
+          "duration_days": 27,
+          "pace": {
+            "unit": "pages/day",
+            "rate": 23.0,
+            "total": 620,
+            "days": 27
+          }
         }
       ]
     }
   ],
   "genre_counts": [
+    {
+      "genre": "Sci-Fi",
+      "count": 2
+    },
     {
       "genre": "Fantasy",
       "count": 2
@@ -92,11 +126,15 @@
       "count": 1
     },
     {
-      "genre": "Sci-Fi",
+      "genre": "Classics",
       "count": 1
     },
     {
-      "genre": "Classics",
+      "genre": "Space Opera",
+      "count": 1
+    },
+    {
+      "genre": "First Contact",
       "count": 1
     }
   ],
@@ -104,6 +142,10 @@
     {
       "language": "English",
       "count": 2
+    },
+    {
+      "language": "Polish",
+      "count": 1
     }
   ],
   "currently_reading": [],
@@ -166,21 +208,226 @@
         "total": 280,
         "days": 2
       }
+    },
+    {
+      "id": "dzieci-ruiny",
+      "title": "Dzieci ruiny",
+      "author": "Adrian Tchaikovsky",
+      "format": "book",
+      "status": "finished",
+      "start_date": "2026-11-19",
+      "end_date": "2026-12-15",
+      "pages": 620,
+      "audio_length_minutes": null,
+      "audio_duration_formatted": null,
+      "word_count": null,
+      "estimated_word_count": null,
+      "language": "Polish",
+      "rating": null,
+      "genres": [
+        "Sci-Fi",
+        "Space Opera",
+        "First Contact"
+      ],
+      "cover_url": "https://vesper.pl/1648-default_md/dzieci-ruin-adrian-tchaikovsky-oprawa-twarda.jpg",
+      "notes": "Dzieci czasu #2 (Wydawnictwo Vesper, ISBN 978-83-8408-046-7)",
+      "duration_days": 27,
+      "pace": {
+        "unit": "pages/day",
+        "rate": 23.0,
+        "total": 620,
+        "days": 27
+      }
     }
   ],
   "timeline": [
     {
+      "date": "2026-11-19",
+      "pages": 23.0,
+      "audio_minutes": 0.0,
+      "cumulative_pages": 23.0,
+      "cumulative_audio_hours": 0.0
+    },
+    {
+      "date": "2026-11-20",
+      "pages": 23.0,
+      "audio_minutes": 0.0,
+      "cumulative_pages": 46.0,
+      "cumulative_audio_hours": 0.0
+    },
+    {
+      "date": "2026-11-21",
+      "pages": 23.0,
+      "audio_minutes": 0.0,
+      "cumulative_pages": 69.0,
+      "cumulative_audio_hours": 0.0
+    },
+    {
+      "date": "2026-11-22",
+      "pages": 23.0,
+      "audio_minutes": 0.0,
+      "cumulative_pages": 92.0,
+      "cumulative_audio_hours": 0.0
+    },
+    {
+      "date": "2026-11-23",
+      "pages": 23.0,
+      "audio_minutes": 0.0,
+      "cumulative_pages": 115.0,
+      "cumulative_audio_hours": 0.0
+    },
+    {
+      "date": "2026-11-24",
+      "pages": 23.0,
+      "audio_minutes": 0.0,
+      "cumulative_pages": 138.0,
+      "cumulative_audio_hours": 0.0
+    },
+    {
       "date": "2026-11-25",
-      "pages": 0.0,
+      "pages": 23.0,
       "audio_minutes": 140.0,
-      "cumulative_pages": 0.0,
+      "cumulative_pages": 161.0,
       "cumulative_audio_hours": 2.3
     },
     {
       "date": "2026-11-26",
-      "pages": 0.0,
+      "pages": 23.0,
       "audio_minutes": 140.0,
-      "cumulative_pages": 0.0,
+      "cumulative_pages": 184.0,
+      "cumulative_audio_hours": 4.7
+    },
+    {
+      "date": "2026-11-27",
+      "pages": 23.0,
+      "audio_minutes": 0.0,
+      "cumulative_pages": 207.0,
+      "cumulative_audio_hours": 4.7
+    },
+    {
+      "date": "2026-11-28",
+      "pages": 23.0,
+      "audio_minutes": 0.0,
+      "cumulative_pages": 230.0,
+      "cumulative_audio_hours": 4.7
+    },
+    {
+      "date": "2026-11-29",
+      "pages": 23.0,
+      "audio_minutes": 0.0,
+      "cumulative_pages": 253.0,
+      "cumulative_audio_hours": 4.7
+    },
+    {
+      "date": "2026-11-30",
+      "pages": 23.0,
+      "audio_minutes": 0.0,
+      "cumulative_pages": 276.0,
+      "cumulative_audio_hours": 4.7
+    },
+    {
+      "date": "2026-12-01",
+      "pages": 23.0,
+      "audio_minutes": 0.0,
+      "cumulative_pages": 299.0,
+      "cumulative_audio_hours": 4.7
+    },
+    {
+      "date": "2026-12-02",
+      "pages": 23.0,
+      "audio_minutes": 0.0,
+      "cumulative_pages": 322.0,
+      "cumulative_audio_hours": 4.7
+    },
+    {
+      "date": "2026-12-03",
+      "pages": 23.0,
+      "audio_minutes": 0.0,
+      "cumulative_pages": 345.0,
+      "cumulative_audio_hours": 4.7
+    },
+    {
+      "date": "2026-12-04",
+      "pages": 23.0,
+      "audio_minutes": 0.0,
+      "cumulative_pages": 368.0,
+      "cumulative_audio_hours": 4.7
+    },
+    {
+      "date": "2026-12-05",
+      "pages": 23.0,
+      "audio_minutes": 0.0,
+      "cumulative_pages": 391.0,
+      "cumulative_audio_hours": 4.7
+    },
+    {
+      "date": "2026-12-06",
+      "pages": 23.0,
+      "audio_minutes": 0.0,
+      "cumulative_pages": 414.0,
+      "cumulative_audio_hours": 4.7
+    },
+    {
+      "date": "2026-12-07",
+      "pages": 23.0,
+      "audio_minutes": 0.0,
+      "cumulative_pages": 437.0,
+      "cumulative_audio_hours": 4.7
+    },
+    {
+      "date": "2026-12-08",
+      "pages": 23.0,
+      "audio_minutes": 0.0,
+      "cumulative_pages": 460.0,
+      "cumulative_audio_hours": 4.7
+    },
+    {
+      "date": "2026-12-09",
+      "pages": 23.0,
+      "audio_minutes": 0.0,
+      "cumulative_pages": 483.0,
+      "cumulative_audio_hours": 4.7
+    },
+    {
+      "date": "2026-12-10",
+      "pages": 23.0,
+      "audio_minutes": 0.0,
+      "cumulative_pages": 506.0,
+      "cumulative_audio_hours": 4.7
+    },
+    {
+      "date": "2026-12-11",
+      "pages": 23.0,
+      "audio_minutes": 0.0,
+      "cumulative_pages": 529.0,
+      "cumulative_audio_hours": 4.7
+    },
+    {
+      "date": "2026-12-12",
+      "pages": 23.0,
+      "audio_minutes": 0.0,
+      "cumulative_pages": 552.0,
+      "cumulative_audio_hours": 4.7
+    },
+    {
+      "date": "2026-12-13",
+      "pages": 23.0,
+      "audio_minutes": 0.0,
+      "cumulative_pages": 575.0,
+      "cumulative_audio_hours": 4.7
+    },
+    {
+      "date": "2026-12-14",
+      "pages": 23.0,
+      "audio_minutes": 0.0,
+      "cumulative_pages": 598.0,
+      "cumulative_audio_hours": 4.7
+    },
+    {
+      "date": "2026-12-15",
+      "pages": 23.0,
+      "audio_minutes": 0.0,
+      "cumulative_pages": 621.0,
       "cumulative_audio_hours": 4.7
     }
   ],
@@ -188,11 +435,18 @@
     {
       "month": "2026-11",
       "label": "Nov '26",
-      "pages": 0,
+      "pages": 276,
       "audio_hours": 4.7,
       "books_finished": 2
+    },
+    {
+      "month": "2026-12",
+      "label": "Dec '26",
+      "pages": 345,
+      "audio_hours": 0.0,
+      "books_finished": 1
     }
   ],
-  "generated_at": "2026-11-27 22:29 UTC",
-  "built_at": "2026-11-27T22:29:16.807681+00:00"
+  "generated_at": "2026-12-15 00:20 UTC",
+  "built_at": "2026-12-15T00:20:16.309593+00:00"
 }
