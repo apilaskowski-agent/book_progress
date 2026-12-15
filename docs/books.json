@@ -1,15 +1,15 @@
 [
   {
-    "id": "the-inevitable-ruin",
-    "title": "The Inevitable Ruin",
+    "id": "this-inevitable-ruin",
+    "title": "This Inevitable Ruin",
     "author": "Matt Dinniman",
     "format": "book",
-    "status": "finished",
+    "isbn": "979-8-217-19004-1",
     "start_date": "2026-10-23",
     "end_date": "2026-11-18",
-    "pages": null,
-    "audio_length_minutes": null,
+    "pages": 880,
     "word_count": 260000,
+    "audio_length_minutes": null,
     "language": "English",
     "rating": null,
     "genres": [
@@ -17,27 +17,27 @@
       "Sci-Fi",
       "Fantasy"
     ],
-    "cover_url": null,
-    "notes": "Dungeon Crawler Carl Book 7"
+    "cover_url": "covers/this-inevitable-ruin.jpg",
+    "notes": "Dungeon Crawler Carl Book 7 (Ace Hardcover)"
   },
   {
     "id": "prince-caspian",
     "title": "Prince Caspian",
     "author": "C.S. Lewis",
     "format": "audiobook",
-    "status": "finished",
+    "isbn": null,
     "start_date": "2026-11-25",
     "end_date": "2026-11-26",
     "pages": null,
-    "audio_length_minutes": 280,
     "word_count": null,
+    "audio_length_minutes": 280,
     "language": "English",
     "rating": null,
     "genres": [
       "Fantasy",
       "Classics"
     ],
-    "cover_url": "https://covers.openlibrary.org/b/id/11616222-M.jpg",
+    "cover_url": "covers/prince-caspian.jpg",
     "notes": "Read by Lynn Redgrave"
   },
   {
@@ -45,12 +45,12 @@
     "title": "Dzieci ruiny",
     "author": "Adrian Tchaikovsky",
     "format": "book",
-    "status": "finished",
+    "isbn": "978-83-8408-046-7",
     "start_date": "2026-11-19",
     "end_date": "2026-12-15",
     "pages": 620,
+    "word_count": 135000,
     "audio_length_minutes": null,
-    "word_count": null,
     "language": "Polish",
     "rating": null,
     "genres": [
@@ -58,7 +58,7 @@
       "Space Opera",
       "First Contact"
     ],
-    "cover_url": "https://vesper.pl/1648-default_md/dzieci-ruin-adrian-tchaikovsky-oprawa-twarda.jpg",
-    "notes": "Dzieci czasu #2 (Wydawnictwo Vesper, ISBN 978-83-8408-046-7)"
+    "cover_url": "covers/dzieci-ruiny.jpg",
+    "notes": "Dzieci czasu #2 (Wydawnictwo Vesper, tłum. Tomasz Chyrzyński)"
   }
 ]

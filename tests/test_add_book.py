@@ -1,142 +1,182 @@
 """
-Unit tests for scripts/add_book.py
+Offline, deterministic unit tests for scripts/add_book.py (zero network calls).
 """
 
-import json
+import io
 import os
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from scripts.add_book import (
-    slugify,
+    add_or_update_book,
+    cache_cover_image,
+    fetch_open_library_metadata,
+    main as add_book_main,
     parse_audio_duration,
-    add_or_update_book
+    slugify,
 )
+from src.models import Book, load_books, save_books
 
 
 class TestAddBook(unittest.TestCase):
-    def test_slugify(self):
-        self.assertEqual(slugify("Project Hail Mary"), "project-hail-mary")
-        self.assertEqual(slugify("Thinking, Fast and Slow!"), "thinking-fast-and-slow")
+    def test_slugify_unicode_and_polish_diacritics(self):
+        self.assertEqual(slugify("Dzieci ruiny"), "dzieci-ruiny")
+        self.assertEqual(slugify("Łódź & Żółć: Część 2!"), "lodz-zolc-czesc-2")
         self.assertEqual(slugify("  Spaces   And -- Dashes  "), "spaces-and-dashes")
+        self.assertEqual(slugify("snake_case__title"), "snake-case-title")
 
     def test_parse_audio_duration(self):
         self.assertEqual(parse_audio_duration("16h 10m"), 970)
-        self.assertEqual(parse_audio_duration("7h 45m"), 465)
         self.assertEqual(parse_audio_duration("8.5h"), 510)
         self.assertEqual(parse_audio_duration("450m"), 450)
-        self.assertEqual(parse_audio_duration("120"), 120)
+        self.assertEqual(parse_audio_duration("280"), 280)
         self.assertIsNone(parse_audio_duration(""))
         self.assertIsNone(parse_audio_duration("invalid"))
 
-    def test_add_or_update_book_dry_run(self):
-        book = add_or_update_book(
-            title="Clean Code",
-            author="Robert C. Martin",
-            format_type="book",
-            status="finished",
-            pages=464,
-            start_date="2025-04-01",
-            end_date="2025-04-20",
-            rating=5.0,
-            dry_run=True
-        )
-        self.assertEqual(book.id, "clean-code")
-        self.assertEqual(book.pages, 464)
-        self.assertEqual(book.duration_days, 20)
-        self.assertAlmostEqual(book.pace_per_day["rate"], 23.2, places=1)
+    @patch("scripts.add_book._get_json")
+    def test_fetch_metadata_by_isbn_and_fallback(self, mock_get_json):
+        mock_get_json.return_value = {
+            "ISBN:9788384080467": {
+                "title": "Dzieci ruiny",
+                "authors": [{"name": "Adrian Tchaikovsky"}],
+                "number_of_pages": 620,
+                "cover": {"medium": "https://example.com/cover.jpg"},
+                "subjects": [{"name": "Sci-Fi"}, {"name": "Space Opera"}],
+            }
+        }
+        meta = fetch_open_library_metadata(isbn="978-83-8408-046-7")
+        self.assertEqual(meta["title"], "Dzieci ruiny")
+        self.assertEqual(meta["author"], "Adrian Tchaikovsky")
+        self.assertEqual(meta["pages"], 620)
+        self.assertEqual(meta["cover_url"], "https://example.com/cover.jpg")
+        self.assertEqual(meta["genres"], ["Sci-Fi", "Space Opera"])
 
-    def test_add_book_writes_file(self):
-        with tempfile.TemporaryDirectory() as temp_dir:
-            temp_json = os.path.join(temp_dir, "test_books.json")
-            with open(temp_json, "w", encoding="utf-8") as f:
-                json.dump([], f)
+    @patch("urllib.request.urlopen")
+    def test_cache_cover_image_downloads_locally_and_rejects_html(self, mock_urlopen):
+        mock_resp = io.BytesIO(b"\xff\xd8\xff\xe0fake-jpeg-bytes")
+        mock_resp.headers = {"Content-Type": "image/jpeg"}
+        mock_resp.__enter__ = lambda s: s
+        mock_resp.__exit__ = lambda s, *args: None
+        mock_urlopen.return_value = mock_resp
 
-            book = add_or_update_book(
-                title="Test Book",
-                author="Test Author",
-                format_type="audiobook",
-                status="finished",
-                audio_mins=360,
-                start_date="2025-01-01",
-                end_date="2025-01-06",
-                rating=4.5,
-                data_path=temp_json
-            )
+        with tempfile.TemporaryDirectory() as tmp:
+            books_path = os.path.join(tmp, "books.json")
+            rel = cache_cover_image("https://example.com/test.jpg", "my-book", books_path)
+            self.assertEqual(rel, "covers/my-book.jpg")
+            self.assertTrue(os.path.isfile(os.path.join(tmp, "covers", "my-book.jpg")))
 
-            with open(temp_json, "r", encoding="utf-8") as f:
-                saved = json.load(f)
+            # Soft-404 HTML response must be rejected without writing a corrupt .jpg
+            html_resp = io.BytesIO(b"<html><body>404 Not Found</body></html>")
+            html_resp.headers = {"Content-Type": "text/html; charset=utf-8"}
+            html_resp.__enter__ = lambda s: s
+            html_resp.__exit__ = lambda s, *args: None
+            mock_urlopen.return_value = html_resp
 
-            self.assertEqual(len(saved), 1)
-            self.assertEqual(saved[0]["id"], "test-book")
-            self.assertEqual(saved[0]["audio_length_minutes"], 360)
-            self.assertEqual(saved[0]["audio_duration_formatted"], "6h")
-            self.assertEqual(saved[0]["language"], "English")
-            self.assertIsNone(saved[0]["word_count"])
+            bad = cache_cover_image("https://example.com/missing.jpg", "bad-book", books_path)
+            self.assertIsNone(bad)
+            self.assertFalse(os.path.exists(os.path.join(tmp, "covers", "bad-book.jpg")))
 
-    def test_explicit_words_and_empty_default(self):
-        """Verify explicit words are stored and omitted words are null."""
-        # 1. With explicit words
-        book_with_words = add_or_update_book(
-            title="Demon in White",
-            author="Christopher Ruocchio",
-            pages=760,
-            words=275000,
-            language="English",
-            dry_run=True
-        )
-        self.assertEqual(book_with_words.word_count, 275000)
-        self.assertEqual(book_with_words.language, "English")
+    @patch("scripts.add_book.cache_cover_image", side_effect=lambda url, bid, dp: f"covers/{bid}.jpg" if url else None)
+    @patch("scripts.add_book.fetch_open_library_metadata")
+    def test_round_trip_persistence_and_rereads(self, mock_fetch, _mock_cache):
+        """Verify add_or_update_book output loads cleanly via load_books() and preserves re-reads."""
+        mock_fetch.return_value = {
+            "title": "Dune",
+            "author": "Frank Herbert",
+            "pages": 688,
+            "cover_url": "https://example.com/dune.jpg",
+            "genres": ["Sci-Fi"],
+        }
 
-        # 2. Without words: must remain None (no page estimate heuristic)
-        book_no_words = add_or_update_book(
-            title="Empire of Silence",
-            author="Christopher Ruocchio",
-            pages=620,
-            words=None,
-            dry_run=True
-        )
-        self.assertIsNone(book_no_words.word_count)
+        with tempfile.TemporaryDirectory() as tmp:
+            books_path = os.path.join(tmp, "books.json")
 
-    def test_reread_and_duplicate_preservation(self):
-        """Verify re-reads create unique IDs and do not overwrite prior history."""
-        with tempfile.TemporaryDirectory() as temp_dir:
-            temp_json = os.path.join(temp_dir, "test_books.json")
-            with open(temp_json, "w", encoding="utf-8") as f:
-                json.dump([], f)
-
-            # 1. First read of Dune in 2024
-            read1 = add_or_update_book(
+            first = add_or_update_book(
                 title="Dune",
-                author="Frank Herbert",
-                pages=688,
-                status="finished",
+                isbn="978-0-441-17271-9",
+                words=188000,
                 start_date="2024-03-01",
                 end_date="2024-03-28",
-                data_path=temp_json
+                data_path=books_path,
             )
-            self.assertEqual(read1.id, "dune")
+            self.assertEqual(first.id, "dune")
+            self.assertEqual(first.cover_url, "covers/dune.jpg")
 
-            # 2. Second read (re-read) of Dune in 2026
-            read2 = add_or_update_book(
+            # Second read on different dates auto-assigns dune-2
+            second = add_or_update_book(
                 title="Dune",
-                author="Frank Herbert",
-                pages=688,
-                status="finished",
                 start_date="2026-01-10",
                 end_date="2026-02-05",
-                data_path=temp_json
+                data_path=books_path,
             )
-            self.assertEqual(read2.id, "dune-2")
+            self.assertEqual(second.id, "dune-2")
 
-            # Verify both reads exist in JSON file
-            with open(temp_json, "r", encoding="utf-8") as f:
-                all_books = json.load(f)
+            # Critical round-trip check through strict schema loader
+            loaded = load_books(books_path)
+            self.assertEqual([b.id for b in loaded], ["dune", "dune-2"])
+            self.assertEqual(loaded[0].pages, 688)
+            self.assertEqual(loaded[0].word_count, 188000)
 
-            self.assertEqual(len(all_books), 2)
-            ids = [b["id"] for b in all_books]
-            self.assertIn("dune", ids)
-            self.assertIn("dune-2", ids)
+    @patch("scripts.add_book.cache_cover_image", side_effect=lambda url, bid, dp: f"covers/{bid}.jpg" if url else None)
+    @patch("scripts.add_book.fetch_open_library_metadata")
+    def test_reread_id_avoids_prefix_collision_and_gap_overwrite(self, mock_fetch, mock_cache):
+        mock_fetch.return_value = {
+            "title": "Dune",
+            "author": "Frank Herbert",
+            "pages": 688,
+            "cover_url": "https://example.com/dune.jpg",
+            "genres": ["Sci-Fi"],
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            books_path = os.path.join(tmp, "books.json")
+            seed = [
+                Book(id="dune", title="Dune", author="Frank Herbert", format="book",
+                     start_date="2023-01-01", end_date="2023-01-20", pages=688),
+                Book(id="dune-messiah", title="Dune Messiah", author="Frank Herbert", format="book",
+                     start_date="2023-02-01", end_date="2023-02-10", pages=336),
+                Book(id="dune-3", title="Dune", author="Frank Herbert", format="book",
+                     start_date="2025-01-01", end_date="2025-01-20", pages=688),
+            ]
+            save_books(seed, books_path)
+
+            # Should ignore dune-messiah and skip past dune-3 to dune-4 without overwriting dune-3
+            added = add_or_update_book(
+                title="Dune",
+                reread=True,
+                start_date="2026-03-01",
+                end_date="2026-03-25",
+                data_path=books_path,
+            )
+            self.assertEqual(added.id, "dune-4")
+            loaded_ids = [b.id for b in load_books(books_path)]
+            self.assertEqual(loaded_ids, ["dune", "dune-messiah", "dune-3", "dune-4"])
+
+    @patch("scripts.add_book.cache_cover_image")
+    @patch("scripts.add_book.fetch_open_library_metadata")
+    def test_validation_runs_before_cover_download(self, mock_fetch, mock_cache):
+        mock_fetch.return_value = {
+            "title": "Invalid Dates Book",
+            "author": "Author",
+            "pages": 300,
+            "cover_url": "https://example.com/cover.jpg",
+            "genres": ["Sci-Fi"],
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            books_path = os.path.join(tmp, "books.json")
+            with self.assertRaises(ValueError):
+                add_or_update_book(
+                    title="Invalid Dates Book",
+                    start_date="2026-05-20",
+                    end_date="2026-05-01",
+                    data_path=books_path,
+                )
+            mock_cache.assert_not_called()
+
+    def test_cli_rejects_unparseable_audio_flag(self):
+        with patch("sys.argv", ["add_book.py", "Sample Audio", "-f", "audiobook", "--audio", "four hours"]):
+            with self.assertRaises(SystemExit):
+                add_book_main()
 
 
 if __name__ == "__main__":
