@@ -1,4 +1,4 @@
-name: Build and Deploy Book Progress Dashboard
+name: Validate and Deploy Book Progress Dashboard
 
 on:
   push:
@@ -26,15 +26,10 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Run unit test suite
-        run: |
-          python -m unittest discover -s tests -v
+      - name: Validate schema, assets, and unit tests
+        run: python -m unittest discover -s tests -v
 
-      - name: Build static dashboard
-        run: |
-          python build.py
-
-      - name: Deploy to GitHub Pages
+      - name: Deploy static docs/ to GitHub Pages
         if: github.ref == 'refs/heads/main'
         uses: peaceiris/actions-gh-pages@v4
         with:
