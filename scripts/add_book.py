@@ -8,12 +8,12 @@ entries in docs/books.json.
 """
 
 import argparse
-from datetime import date
+from datetime import date, datetime, timedelta
 import json
 import os
 import re
 import sys
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 import unicodedata
 import urllib.parse
 import urllib.request
@@ -147,6 +147,82 @@ def fetch_open_library_metadata(
     return meta
 
 
+_EXIF_DT_RE = re.compile(rb"(20\d{2}):([01]\d):([0-3]\d) [0-2]\d:[0-5]\d:[0-5]\d")
+
+
+def extract_photo_exif_date(photo_path: str) -> Optional[str]:
+    """Extract YYYY-MM-DD capture date from JPEG/HEIC EXIF bytes using pure stdlib."""
+    with open(photo_path, "rb") as f:
+        payload = f.read(512 * 1024)
+    idx = payload.find(b"Exif\x00\x00")
+    search_buf = payload[idx : idx + 65536] if idx != -1 else payload
+    for match in _EXIF_DT_RE.finditer(search_buf):
+        iso = f"{match.group(1).decode()}-{match.group(2).decode()}-{match.group(3).decode()}"
+        try:
+            datetime.strptime(iso, "%Y-%m-%d")
+            return iso
+        except ValueError:
+            continue
+    return None
+
+
+def parse_crop_box(val: str) -> Optional[Tuple[float, float, float, float]]:
+    """Parse normalized crop box 'x1,y1,x2,y2' with values in [0.0, 1.0]."""
+    parts = [p.strip() for p in val.split(",")]
+    if len(parts) != 4:
+        return None
+    try:
+        x1, y1, x2, y2 = (float(p) for p in parts)
+    except ValueError:
+        return None
+    if not (0.0 <= x1 < x2 <= 1.0 and 0.0 <= y1 < y2 <= 1.0):
+        return None
+    return (x1, y1, x2, y2)
+
+
+def process_local_photo_cover(
+    photo_path: str,
+    book_id: str,
+    data_path: str,
+    crop_box: Optional[Tuple[float, float, float, float]] = None,
+    max_height: int = 450,
+) -> str:
+    """Auto-orient, crop, resize, and strip all EXIF/GPS metadata into docs/covers/<book_id>.jpg."""
+    try:
+        from PIL import Image, ImageOps
+    except ImportError as exc:
+        raise RuntimeError("Install Pillow (and pillow-heif for HEIC) to process --photo covers.") from exc
+
+    if photo_path.lower().endswith((".heic", ".heif")):
+        try:
+            import pillow_heif
+
+            pillow_heif.register_heif_opener()
+        except ImportError as exc:
+            raise RuntimeError("Install pillow-heif to process HEIC/HEIF cover photos.") from exc
+
+    docs_dir = os.path.dirname(os.path.abspath(data_path))
+    covers_dir = os.path.join(docs_dir, "covers")
+    os.makedirs(covers_dir, exist_ok=True)
+    rel_path = f"covers/{book_id}.jpg"
+    dest_path = os.path.join(docs_dir, rel_path)
+
+    with Image.open(photo_path) as raw_im:
+        im = ImageOps.exif_transpose(raw_im).convert("RGB")
+
+    if crop_box is not None:
+        w, h = im.size
+        x1, y1, x2, y2 = crop_box
+        im = im.crop((int(w * x1), int(h * y1), int(w * x2), int(h * y2)))
+
+    target_h = min(max_height, im.height) if im.height > 0 else max_height
+    target_w = max(1, int(round(im.width * (target_h / im.height))))
+    clean = Image.new("RGB", (target_w, target_h))
+    clean.paste(im.resize((target_w, target_h), Image.Resampling.LANCZOS))
+    clean.save(dest_path, format="JPEG", quality=85, optimize=True)
+    return rel_path
+
+
 def _is_valid_image_bytes(payload: bytes, content_type: Optional[str] = None) -> bool:
     """Verify payload matches common image magic bytes and is not HTML/text error output."""
     if not payload or len(payload) < 12:
@@ -222,6 +298,9 @@ def add_or_update_book(
     rating: Optional[float] = None,
     genres: Optional[List[str]] = None,
     cover_url: Optional[str] = None,
+    photo_path: Optional[str] = None,
+    crop_box: Optional[Tuple[float, float, float, float]] = None,
+    chain_start: bool = False,
     download_cover: bool = True,
     notes: Optional[str] = None,
     reread: bool = False,
@@ -230,7 +309,13 @@ def add_or_update_book(
     data_path: str = BOOKS_PATH,
 ) -> Book:
     """Resolve metadata, validate record, and persist to docs/books.json."""
-    need_lookup = not (title and author and (cover_url is not None) and genres and (pages or audio_mins or words))
+    if photo_path and not os.path.isfile(photo_path):
+        raise ValueError(f"Photo file not found: {photo_path}")
+
+    has_local_photo = bool(photo_path)
+    need_lookup = not (
+        title and author and (cover_url is not None or has_local_photo) and genres and (pages or audio_mins or words)
+    )
     online = (
         fetch_open_library_metadata(title=title, author=author, isbn=isbn)
         if need_lookup
@@ -243,12 +328,25 @@ def add_or_update_book(
     final_author = author or online.get("author") or "Unknown"
     final_pages = (pages if pages is not None else online.get("pages")) if format_type == "book" else None
     final_genres = genres if genres is not None else (online.get("genres") or [])
-    raw_cover = cover_url if cover_url is not None else online.get("cover_url")
-
-    final_end = end_date or date.today().isoformat()
-    final_start = start_date or final_end
 
     existing_books = load_books(data_path) if os.path.exists(data_path) else []
+
+    photo_exif_date = extract_photo_exif_date(photo_path) if photo_path and not end_date else None
+    final_end = end_date or photo_exif_date or date.today().isoformat()
+
+    if start_date:
+        final_start = start_date
+    elif chain_start and existing_books:
+        latest_prev = max(b.end_date for b in existing_books if b.end_date <= final_end) if any(
+            b.end_date <= final_end for b in existing_books
+        ) else None
+        if latest_prev:
+            next_day = (datetime.strptime(latest_prev, "%Y-%m-%d").date() + timedelta(days=1)).isoformat()
+            final_start = min(final_end, next_day)
+        else:
+            final_start = final_end
+    else:
+        final_start = final_end
 
     base_id = book_id or slugify(final_title)
     target_id = base_id
@@ -259,6 +357,8 @@ def add_or_update_book(
         exact = next((b for b in existing_books if b.id == base_id), None)
         if exact and exact.start_date != final_start:
             target_id = _allocate_next_reread_id(base_id, existing_books)
+
+    raw_cover = f"covers/{target_id}.jpg" if photo_path else (cover_url if cover_url is not None else online.get("cover_url"))
 
     book = Book(
         id=target_id,
@@ -283,7 +383,9 @@ def add_or_update_book(
         print(json.dumps(book.to_record(), indent=2, ensure_ascii=False))
         return book
 
-    if download_cover and raw_cover:
+    if photo_path:
+        book.cover_url = process_local_photo_cover(photo_path, target_id, data_path, crop_box=crop_box)
+    elif download_cover and raw_cover:
         book.cover_url = cache_cover_image(raw_cover, target_id, data_path)
 
     replaced = False
@@ -316,6 +418,9 @@ def main() -> None:
     parser.add_argument("--rating", "-r", type=float, help="Rating (0.5 to 5.0)")
     parser.add_argument("--genres", "-g", help="Comma-separated genres")
     parser.add_argument("--cover", help="Explicit cover image URL or relative path")
+    parser.add_argument("--photo", help="Local book photo (.heic/.jpg/.png): extracts EXIF end date & strips GPS into docs/covers/")
+    parser.add_argument("--crop", help="Normalized crop box 'x1,y1,x2,y2' in [0..1] for --photo")
+    parser.add_argument("--chain-start", action="store_true", help="Default --start to day after latest preceding book's end_date")
     parser.add_argument("--no-download-cover", action="store_true", help="Keep remote cover URL instead of caching")
     parser.add_argument("--notes", "-n", help="Edition or review note")
     parser.add_argument("--reread", action="store_true", help="Force a new re-read entry with incremented ID")
@@ -331,6 +436,11 @@ def main() -> None:
         audio_mins = parse_audio_duration(args.audio)
         if audio_mins is None:
             parser.error(f"Invalid --audio duration '{args.audio}'. Expected e.g. '8h 44m', '8.5h', or '524m'.")
+    crop_box = None
+    if args.crop is not None:
+        crop_box = parse_crop_box(args.crop)
+        if crop_box is None:
+            parser.error(f"Invalid --crop '{args.crop}'. Expected 'x1,y1,x2,y2' floats in [0.0, 1.0].")
     genres_list = [g.strip() for g in args.genres.split(",") if g.strip()] if args.genres else None
 
     add_or_update_book(
@@ -347,6 +457,9 @@ def main() -> None:
         rating=args.rating,
         genres=genres_list,
         cover_url=args.cover,
+        photo_path=args.photo,
+        crop_box=crop_box,
+        chain_start=args.chain_start,
         download_cover=not args.no_download_cover,
         notes=args.notes,
         reread=args.reread,

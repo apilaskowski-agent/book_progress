@@ -32,6 +32,12 @@ class TestBooksSchema(unittest.TestCase):
                 cover_file = os.path.join(DOCS_DIR, b.cover_url)
                 self.assertTrue(os.path.isfile(cover_file), f"Missing local cover file for '{b.id}': {cover_file}")
                 self.assertGreater(os.path.getsize(cover_file), 1000)
+                with open(cover_file, "rb") as cf:
+                    self.assertNotIn(
+                        b"Exif\x00\x00",
+                        cf.read(65536),
+                        f"Cover '{b.cover_url}' contains unstripped EXIF metadata",
+                    )
 
     def test_isbn_validation(self):
         self.assertTrue(is_valid_isbn("978-83-8408-046-7"))
