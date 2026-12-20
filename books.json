@@ -1,0 +1,64 @@
+[
+  {
+    "id": "this-inevitable-ruin",
+    "title": "This Inevitable Ruin",
+    "author": "Matt Dinniman",
+    "format": "book",
+    "isbn": "979-8-217-19004-1",
+    "start_date": "2026-10-23",
+    "end_date": "2026-11-18",
+    "pages": 880,
+    "word_count": 260000,
+    "audio_length_minutes": null,
+    "language": "English",
+    "rating": null,
+    "genres": [
+      "LitRPG",
+      "Sci-Fi",
+      "Fantasy"
+    ],
+    "cover_url": "covers/this-inevitable-ruin.jpg",
+    "notes": "Dungeon Crawler Carl Book 7 (Ace Hardcover)"
+  },
+  {
+    "id": "prince-caspian",
+    "title": "Prince Caspian",
+    "author": "C.S. Lewis",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2026-11-25",
+    "end_date": "2026-11-26",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 280,
+    "language": "English",
+    "rating": null,
+    "genres": [
+      "Fantasy",
+      "Classics"
+    ],
+    "cover_url": "covers/prince-caspian.jpg",
+    "notes": "Read by Lynn Redgrave"
+  },
+  {
+    "id": "dzieci-ruiny",
+    "title": "Dzieci ruiny",
+    "author": "Adrian Tchaikovsky",
+    "format": "book",
+    "isbn": "978-83-8408-046-7",
+    "start_date": "2026-11-19",
+    "end_date": "2026-12-15",
+    "pages": 620,
+    "word_count": 135000,
+    "audio_length_minutes": null,
+    "language": "Polish",
+    "rating": null,
+    "genres": [
+      "Sci-Fi",
+      "Space Opera",
+      "First Contact"
+    ],
+    "cover_url": "covers/dzieci-ruiny.jpg",
+    "notes": "Dzieci czasu #2 (Wydawnictwo Vesper, tłum. Tomasz Chyrzyński)"
+  }
+]
