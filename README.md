@@ -60,6 +60,14 @@ python3 scripts/add_book.py "What if? 2. A co, gdyby?" --isbn 978-83-8015-990-7 
 python3 scripts/add_book.py --isbn 979-8-217-19004-1 --dry-run
 ```
 
+### 📸 Photo & Batch Ingestion Workflow
+
+Completed books can be logged directly from smartphone cover photos (single snaps or full yearly batches):
+
+1. **Send Original Files**: Upload cover photos taken on finish day as **Files / Documents** (`.HEIC` / original `.JPG`) so EXIF `DateTimeOriginal` timestamps remain intact.
+2. **Automated Extraction**: EXIF capture dates set `end_date`, `start_date` chains automatically from the preceding completed book (`--chain-start`), and edition-specific ISBNs, page counts, and word counts are matched from the cover.
+3. **Privacy-Safe Personal Covers**: Each photo is cropped to the cover, resized to `height=450px` (`~30 KB`) in `docs/covers/<id>.jpg`, and stripped of all EXIF/GPS metadata (enforced in CI). See [AGENTS.md](AGENTS.md#3-book-photo--batch-ingestion-procedure) for the full agent batch playbook.
+
 ---
 
 ## 🧪 Local Preview & Tests
