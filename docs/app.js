@@ -93,9 +93,13 @@ function computeAnalytics(books) {
   const dailyPages = new Map();
   const dailyAudioMin = new Map();
   const booksByYear = new Map();
+  let minMs = Infinity;
+  let maxMs = -Infinity;
 
   for (const b of books) {
     if (b.end_date > latestEntry) latestEntry = b.end_date;
+    if (b.startMs < minMs) minMs = b.startMs;
+    if (b.endMs > maxMs) maxMs = b.endMs;
 
     if (b.format === 'audiobook') {
       audioCount += 1;
@@ -130,28 +134,31 @@ function computeAnalytics(books) {
     list.sort((a, b) => b.end_date.localeCompare(a.end_date));
   }
 
-  // Build cumulative timeline & exact monthly buckets
-  const allDates = Array.from(new Set([...dailyPages.keys(), ...dailyAudioMin.keys()])).sort();
+  // Build continuous daily cumulative timeline & exact monthly buckets
   const timeline = [];
   const monthlyPages = new Map();
   const monthlyAudioMin = new Map();
   let cumPages = 0;
   let cumAudioMin = 0;
 
-  for (const d of allDates) {
-    const p = dailyPages.get(d) || 0;
-    const m = dailyAudioMin.get(d) || 0;
-    cumPages += p;
-    cumAudioMin += m;
-    timeline.push({
-      date: d,
-      cumulativePages: round1(cumPages),
-      cumulativeAudioHours: round1(cumAudioMin / 60)
-    });
+  if (minMs <= maxMs) {
+    for (let t = minMs; t <= maxMs; t += DAY_MS) {
+      const d = toIsoDate(t);
+      const p = dailyPages.get(d) || 0;
+      const m = dailyAudioMin.get(d) || 0;
+      cumPages += p;
+      cumAudioMin += m;
+      timeline.push({
+        ms: t,
+        date: d,
+        cumulativePages: round1(cumPages),
+        cumulativeAudioHours: round1(cumAudioMin / 60)
+      });
 
-    const monthKey = d.slice(0, 7);
-    monthlyPages.set(monthKey, (monthlyPages.get(monthKey) || 0) + p);
-    monthlyAudioMin.set(monthKey, (monthlyAudioMin.get(monthKey) || 0) + m);
+      const monthKey = d.slice(0, 7);
+      monthlyPages.set(monthKey, (monthlyPages.get(monthKey) || 0) + p);
+      monthlyAudioMin.set(monthKey, (monthlyAudioMin.get(monthKey) || 0) + m);
+    }
   }
 
   const monthlyStats = buildContinuousMonths(monthlyPages, monthlyAudioMin);
@@ -445,27 +452,101 @@ function baseTooltip(theme) {
   };
 }
 
-function renderDualAxisChart(key, canvasId, type, labels, pagesDataset, audioDataset, maxXTicks) {
+function buildTimeAxisSpec(minMs, maxMs) {
+  if (minMs === maxMs) {
+    return {
+      min: minMs - DAY_MS,
+      max: maxMs + DAY_MS,
+      ticks: [minMs],
+      formatTick: (ms) => {
+        const d = new Date(ms);
+        return `${MONTH_NAMES[d.getUTCMonth()]} ${d.getUTCDate()} '${String(d.getUTCFullYear()).slice(2)}`;
+      }
+    };
+  }
+
+  const start = new Date(minMs);
+  const end = new Date(maxMs);
+  const startY = start.getUTCFullYear();
+  const startM = start.getUTCMonth();
+  const endY = end.getUTCFullYear();
+  const endM = end.getUTCMonth();
+  const totalMonths = (endY - startY) * 12 + (endM - startM) + 1;
+
+  let monthStep = 1;
+  if (totalMonths > 96) monthStep = 12 * Math.max(1, Math.ceil(totalMonths / 120));
+  else if (totalMonths > 48) monthStep = 6;
+  else if (totalMonths > 26) monthStep = 3;
+  else if (totalMonths > 13) monthStep = 2;
+
+  const monthTicks = [];
+  for (let y = startY; y <= endY; y += 1) {
+    if (monthStep >= 12 && (y - startY) % Math.round(monthStep / 12) !== 0) continue;
+    const mStride = monthStep >= 12 ? 12 : monthStep;
+    for (let m = 0; m < 12; m += mStride) {
+      const tickMs = Date.UTC(y, m, 1);
+      if (tickMs >= minMs && tickMs <= maxMs) monthTicks.push(tickMs);
+    }
+  }
+
+  if (monthTicks.length >= 2) {
+    return {
+      min: minMs,
+      max: maxMs,
+      ticks: monthTicks,
+      formatTick: (ms) => {
+        const d = new Date(ms);
+        return `${MONTH_NAMES[d.getUTCMonth()]} '${String(d.getUTCFullYear()).slice(2)}`;
+      }
+    };
+  }
+
+  // Short date range (< 2 month boundaries): use uniform multi-day intervals
+  const spanDays = Math.max(1, Math.round((maxMs - minMs) / DAY_MS));
+  const dayStep = [1, 2, 5, 7, 10, 14].find((s) => Math.ceil(spanDays / s) <= 7) || Math.ceil(spanDays / 6);
+  const dayTicks = [];
+  for (let t = minMs; t <= maxMs; t += dayStep * DAY_MS) dayTicks.push(t);
+
+  return {
+    min: minMs,
+    max: maxMs,
+    ticks: dayTicks,
+    formatTick: (ms) => {
+      const d = new Date(ms);
+      return `${MONTH_NAMES[d.getUTCMonth()]} ${d.getUTCDate()}`;
+    }
+  };
+}
+
+function renderDualAxisChart(key, canvasId, type, labels, pagesDataset, audioDataset, optionsOverride = {}) {
   const theme = getChartTheme();
+  const xScale = optionsOverride.xScale || {
+    grid: { color: theme.gridColor },
+    ticks: { color: theme.textColor, font: { size: 10 } }
+  };
+  const tooltipConfig = {
+    ...baseTooltip(theme),
+    ...(optionsOverride.tooltipCallbacks ? { callbacks: optionsOverride.tooltipCallbacks } : {})
+  };
+  const chartData = labels ? { labels, datasets: [pagesDataset, audioDataset] } : { datasets: [pagesDataset, audioDataset] };
+
   mountChart(key, canvasId, {
     type,
-    data: { labels, datasets: [pagesDataset, audioDataset] },
+    data: chartData,
     options: {
       responsive: true,
       maintainAspectRatio: false,
       interaction: { mode: 'index', intersect: false },
       plugins: {
         legend: { labels: { color: theme.textColor, font: { size: 11, weight: '600' } } },
-        tooltip: baseTooltip(theme)
+        tooltip: tooltipConfig
       },
       scales: {
-        x: {
-          grid: { color: theme.gridColor },
-          ticks: { color: theme.textColor, font: { size: 10 }, ...(maxXTicks ? { maxTicksLimit: maxXTicks } : {}) }
-        },
+        x: xScale,
         y: {
           type: 'linear',
           position: 'left',
+          beginAtZero: true,
           grid: { color: theme.gridColor },
           ticks: { color: theme.textColor, font: { size: 10 } },
           title: { display: true, text: 'Pages', color: '#38bdf8', font: { size: 11 } }
@@ -473,6 +554,7 @@ function renderDualAxisChart(key, canvasId, type, labels, pagesDataset, audioDat
         y1: {
           type: 'linear',
           position: 'right',
+          beginAtZero: true,
           grid: { drawOnChartArea: false },
           ticks: { color: theme.textColor, font: { size: 10 } },
           title: { display: true, text: 'Hours', color: '#a855f7', font: { size: 11 } }
@@ -508,20 +590,21 @@ function renderCharts() {
   const { timeline, monthlyStats, genres, languages, kpis } = appState.analytics;
 
   if (timeline.length > 0) {
-    const step = Math.max(1, Math.floor(timeline.length / 40));
-    const sampled = timeline.filter((_, i) => i % step === 0 || i === timeline.length - 1);
+    const theme = getChartTheme();
+    const axisSpec = buildTimeAxisSpec(timeline[0].ms, timeline[timeline.length - 1].ms);
     renderDualAxisChart(
       'cumulative',
       'cumulativeChart',
       'line',
-      sampled.map((p) => p.date),
+      null,
       {
         label: 'Cumulative Pages (Print/E-Book)',
-        data: sampled.map((p) => p.cumulativePages),
+        data: timeline.map((p) => ({ x: p.ms, y: p.cumulativePages })),
         borderColor: '#38bdf8',
         backgroundColor: 'rgba(56, 189, 248, 0.1)',
         fill: true,
-        tension: 0.3,
+        cubicInterpolationMode: 'monotone',
+        tension: 0.15,
         borderWidth: 2.5,
         pointRadius: 0,
         pointHoverRadius: 5,
@@ -529,17 +612,43 @@ function renderCharts() {
       },
       {
         label: 'Cumulative Audio (Hours)',
-        data: sampled.map((p) => p.cumulativeAudioHours),
+        data: timeline.map((p) => ({ x: p.ms, y: p.cumulativeAudioHours })),
         borderColor: '#a855f7',
         backgroundColor: 'rgba(168, 85, 247, 0.1)',
         fill: true,
-        tension: 0.3,
+        cubicInterpolationMode: 'monotone',
+        tension: 0.15,
         borderWidth: 2.5,
         pointRadius: 0,
         pointHoverRadius: 5,
         yAxisID: 'y1'
       },
-      8
+      {
+        xScale: {
+          type: 'linear',
+          min: axisSpec.min,
+          max: axisSpec.max,
+          grid: { color: theme.gridColor },
+          afterBuildTicks: (axis) => {
+            axis.ticks = axisSpec.ticks.map((value) => ({ value }));
+          },
+          ticks: {
+            color: theme.textColor,
+            font: { size: 10 },
+            maxRotation: 0,
+            autoSkip: true,
+            autoSkipPadding: 14,
+            callback: (val) => axisSpec.formatTick(val)
+          }
+        },
+        tooltipCallbacks: {
+          title: (items) => (items.length ? toIsoDate(items[0].parsed.x) : ''),
+          label: (item) => {
+            const unit = item.dataset.yAxisID === 'y1' ? 'h' : ' pages';
+            return ` ${item.dataset.label}: ${item.parsed.y.toLocaleString()}${unit}`;
+          }
+        }
+      }
     );
   }
 

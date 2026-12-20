@@ -162,6 +162,9 @@ class TestBooksSchema(unittest.TestCase):
         self.assertNotIn("data.json", js)
         self.assertIn("encodeURIComponent(", js)
         self.assertIn("coverImg.src = b.cover_url || FALLBACK_COVER;", js)
+        self.assertIn("function buildTimeAxisSpec(", js)
+        self.assertIn("afterBuildTicks:", js)
+        self.assertIn("cubicInterpolationMode: 'monotone'", js)
 
 
 if __name__ == "__main__":
