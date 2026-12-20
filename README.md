@@ -52,6 +52,10 @@ python3 scripts/add_book.py "Prince Caspian" -a "C.S. Lewis" -f audiobook --audi
 # Record a re-read (auto-increments ID, e.g. dune-2, preserving history)
 python3 scripts/add_book.py "Dune" --reread --start 2026-02-01 --end 2026-02-28
 
+# Add from a local book photo (auto-extracts EXIF end date, chains start date, crops & strips GPS/EXIF)
+python3 scripts/add_book.py "What if? 2. A co, gdyby?" --isbn 978-83-8015-990-7 -a "Randall Munroe" \
+  -p 360 -w 65000 -l Polish --photo IMG_1540.HEIC --crop 0.14,0.10,0.92,0.87 --chain-start
+
 # Preview record without modifying files
 python3 scripts/add_book.py --isbn 979-8-217-19004-1 --dry-run
 ```

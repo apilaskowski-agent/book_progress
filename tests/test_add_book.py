@@ -11,9 +11,12 @@ from unittest.mock import patch
 from scripts.add_book import (
     add_or_update_book,
     cache_cover_image,
+    extract_photo_exif_date,
     fetch_open_library_metadata,
     main as add_book_main,
     parse_audio_duration,
+    parse_crop_box,
+    process_local_photo_cover,
     slugify,
 )
 from src.models import Book, load_books, save_books
@@ -177,6 +180,80 @@ class TestAddBook(unittest.TestCase):
         with patch("sys.argv", ["add_book.py", "Sample Audio", "-f", "audiobook", "--audio", "four hours"]):
             with self.assertRaises(SystemExit):
                 add_book_main()
+
+    def test_extract_photo_exif_date_and_crop_box(self):
+        self.assertEqual(parse_crop_box("0.1, 0.2, 0.8, 0.9"), (0.1, 0.2, 0.8, 0.9))
+        self.assertIsNone(parse_crop_box("0.8,0.2,0.1,0.9"))
+        self.assertIsNone(parse_crop_box("0.1,0.2,1.2,0.9"))
+        self.assertIsNone(parse_crop_box("bad"))
+
+        with tempfile.TemporaryDirectory() as tmp:
+            heic_stub = os.path.join(tmp, "IMG_1540.HEIC")
+            with open(heic_stub, "wb") as f:
+                f.write(b"\x00\x00\x00\x18ftypheicExif\x00\x00MM\x00*2025:02:07 02:10:35\x00")
+            self.assertEqual(extract_photo_exif_date(heic_stub), "2025:02:07".replace(":", "-"))
+
+            no_exif = os.path.join(tmp, "plain.jpg")
+            with open(no_exif, "wb") as f:
+                f.write(b"\xff\xd8\xff\xe0no-date-here")
+            self.assertIsNone(extract_photo_exif_date(no_exif))
+
+    @patch("scripts.add_book.process_local_photo_cover", side_effect=lambda p, bid, dp, crop_box=None: f"covers/{bid}.jpg")
+    def test_photo_workflow_exif_end_date_and_chained_start(self, mock_proc):
+        with tempfile.TemporaryDirectory() as tmp:
+            books_path = os.path.join(tmp, "books.json")
+            save_books(
+                [
+                    Book(
+                        id="rozdroze-krukow",
+                        title="Rozdroże kruków",
+                        author="Andrzej Sapkowski",
+                        format="book",
+                        start_date="2025-01-27",
+                        end_date="2025-02-01",
+                        pages=292,
+                        language="Polish",
+                    )
+                ],
+                books_path,
+            )
+            photo_file = os.path.join(tmp, "IMG_1540.HEIC")
+            with open(photo_file, "wb") as f:
+                f.write(b"headerExif\x00\x00MM\x00*2025:02:07 02:10:35\x00")
+
+            added = add_or_update_book(
+                title="What if? 2. A co, gdyby?",
+                author="Randall Munroe",
+                isbn="978-83-8015-990-7",
+                pages=360,
+                words=65000,
+                language="Polish",
+                genres=["Popular Science"],
+                photo_path=photo_file,
+                crop_box=(0.14, 0.10, 0.92, 0.87),
+                chain_start=True,
+                data_path=books_path,
+            )
+            self.assertEqual(added.start_date, "2025-02-02")
+            self.assertEqual(added.end_date, "2025-02-07")
+            self.assertEqual(added.cover_url, "covers/what-if-2-a-co-gdyby.jpg")
+            mock_proc.assert_called_once()
+
+            # Same-day completion should clamp start_date to end_date rather than exceeding it
+            same_day_photo = os.path.join(tmp, "same_day.heic")
+            with open(same_day_photo, "wb") as f:
+                f.write(b"headerExif\x00\x00MM\x00*2025:02:07 23:00:00\x00")
+            same = add_or_update_book(
+                title="Short Story",
+                author="Author",
+                pages=24,
+                genres=["Classics"],
+                photo_path=same_day_photo,
+                chain_start=True,
+                data_path=books_path,
+            )
+            self.assertEqual(same.start_date, "2025-02-07")
+            self.assertEqual(same.end_date, "2025-02-07")
 
 
 if __name__ == "__main__":
