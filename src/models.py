@@ -1,6 +1,6 @@
 """
 Data model, schema validation, and JSON persistence for book_progress.
-All entries represent completed reads or audiobooks stored in docs/books.json.
+All entries represent completed reads or audiobooks stored in reader JSON files under docs/.
 """
 
 from dataclasses import dataclass, field
@@ -13,6 +13,23 @@ from typing import Any, Dict, List, Literal, Optional
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 DOCS_DIR = os.path.join(REPO_ROOT, "docs")
 BOOKS_PATH = os.path.join(DOCS_DIR, "books.json")
+KASIA_BOOKS_PATH = os.path.join(DOCS_DIR, "books-kasia.json")
+DEFAULT_READER = "artur"
+READER_PATHS: Dict[str, str] = {
+    "artur": BOOKS_PATH,
+    "kasia": KASIA_BOOKS_PATH,
+}
+
+
+def resolve_books_path(reader: str = DEFAULT_READER, data_path: Optional[str] = None) -> str:
+    """Return explicit data_path if provided, otherwise resolve reader key to its JSON path."""
+    if data_path:
+        return data_path
+    key = (reader or "").strip().lower()
+    if key not in READER_PATHS:
+        valid = ", ".join(sorted(READER_PATHS))
+        raise ValueError(f"Unknown reader '{reader}'. Expected one of: {valid}")
+    return READER_PATHS[key]
 
 BookFormat = Literal["book", "audiobook"]
 

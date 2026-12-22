@@ -7,7 +7,20 @@ const FALLBACK_COVER = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" width="65" height="95" viewBox="0 0 65 95"><rect width="65" height="95" fill="#334155"/><text x="32" y="50" font-size="20" fill="#94a3b8" text-anchor="middle" dominant-baseline="middle">📚</text></svg>'
 );
 
+const READERS = {
+  artur: { label: 'Artur', file: 'books.json' },
+  kasia: { label: 'Kasia', file: 'books-kasia.json' }
+};
+const DEFAULT_READER = 'artur';
+
+function getInitialReader() {
+  const param = new URLSearchParams(window.location.search).get('reader')?.toLowerCase();
+  return param && Object.prototype.hasOwnProperty.call(READERS, param) ? param : DEFAULT_READER;
+}
+
 const appState = {
+  activeReader: getInitialReader(),
+  loadSeq: 0,
   books: [],
   analytics: null,
   activeFilter: 'all',
@@ -18,6 +31,7 @@ const appState = {
 
 document.addEventListener('DOMContentLoaded', () => {
   applyTheme();
+  syncReaderUi();
   setupEventListeners();
   loadBooks();
 });
@@ -217,7 +231,39 @@ function applyTheme() {
   if (appState.analytics) renderCharts();
 }
 
+function syncReaderUi() {
+  const reader = READERS[appState.activeReader] || READERS[DEFAULT_READER];
+  document.querySelectorAll('.reader-btn').forEach((btn) => {
+    const isActive = btn.dataset.reader === appState.activeReader;
+    btn.classList.toggle('active', isActive);
+    btn.setAttribute('aria-pressed', String(isActive));
+  });
+  const footerCode = document.getElementById('active-data-file');
+  if (footerCode) footerCode.textContent = `docs/${reader.file}`;
+}
+
+function syncReaderUrl(readerKey) {
+  const url = new URL(window.location.href);
+  if (readerKey === DEFAULT_READER) {
+    url.searchParams.delete('reader');
+  } else {
+    url.searchParams.set('reader', readerKey);
+  }
+  window.history.replaceState(null, '', url);
+}
+
 function setupEventListeners() {
+  document.querySelectorAll('.reader-btn').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      const nextReader = e.currentTarget.dataset.reader;
+      if (!READERS[nextReader] || nextReader === appState.activeReader) return;
+      appState.activeReader = nextReader;
+      syncReaderUi();
+      syncReaderUrl(nextReader);
+      loadBooks();
+    });
+  });
+
   document.getElementById('theme-toggle').addEventListener('click', () => {
     appState.theme = appState.theme === 'dark' ? 'light' : 'dark';
     localStorage.setItem('theme', appState.theme);
@@ -253,15 +299,19 @@ function setupEventListeners() {
 }
 
 async function loadBooks() {
+  const reader = READERS[appState.activeReader] || READERS[DEFAULT_READER];
+  const seq = ++appState.loadSeq;
   try {
-    const res = await fetch('books.json');
+    const res = await fetch(reader.file);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const raw = await res.json();
+    if (seq !== appState.loadSeq) return;
     appState.books = enrichBooks(raw);
     appState.analytics = computeAnalytics(appState.books);
     renderDashboard();
   } catch (err) {
-    console.error('Failed to load books.json:', err);
+    if (seq !== appState.loadSeq) return;
+    console.error(`Failed to load ${reader.file}:`, err);
     document.getElementById('yearly-sections-container').innerHTML =
       '<div class="empty-state">Failed to load reading history.</div>';
   }
@@ -313,6 +363,11 @@ function renderYearlySections() {
   const container = document.getElementById('yearly-sections-container');
   container.innerHTML = '';
 
+  if (appState.analytics.years.length === 0) {
+    container.innerHTML = '<div class="empty-state">No completed titles recorded yet.</div>';
+    return;
+  }
+
   for (const yearGroup of appState.analytics.years) {
     const matching = yearGroup.books.filter(matchesFilter);
     if (matching.length === 0 && appState.searchQuery) continue;
@@ -337,6 +392,10 @@ function renderYearlySections() {
       for (const b of matching) content.appendChild(createBookCard(b));
     }
     container.appendChild(section);
+  }
+
+  if (container.children.length === 0) {
+    container.innerHTML = '<div class="empty-state">No completed titles matching current search.</div>';
   }
 }
 
@@ -435,10 +494,17 @@ function getChartTheme() {
   };
 }
 
+function destroyChart(key) {
+  if (appState.charts[key]) {
+    appState.charts[key].destroy();
+    delete appState.charts[key];
+  }
+}
+
 function mountChart(key, canvasId, config) {
   const ctx = document.getElementById(canvasId);
   if (!ctx) return;
-  if (appState.charts[key]) appState.charts[key].destroy();
+  destroyChart(key);
   appState.charts[key] = new Chart(ctx, config);
 }
 
@@ -565,7 +631,10 @@ function renderDualAxisChart(key, canvasId, type, labels, pagesDataset, audioDat
 }
 
 function renderDonutChart(key, canvasId, labels, values, colors = DONUT_PALETTE) {
-  if (labels.length === 0) return;
+  if (labels.length === 0 || values.every((v) => v === 0)) {
+    destroyChart(key);
+    return;
+  }
   const theme = getChartTheme();
   mountChart(key, canvasId, {
     type: 'doughnut',
@@ -650,6 +719,8 @@ function renderCharts() {
         }
       }
     );
+  } else {
+    destroyChart('cumulative');
   }
 
   if (monthlyStats.length > 0) {
@@ -661,6 +732,8 @@ function renderCharts() {
       { label: 'Pages Read', data: monthlyStats.map((m) => m.pages), backgroundColor: 'rgba(56, 189, 248, 0.85)', borderRadius: 4, yAxisID: 'y' },
       { label: 'Audio Hours', data: monthlyStats.map((m) => m.audioHours), backgroundColor: 'rgba(168, 85, 247, 0.85)', borderRadius: 4, yAxisID: 'y1' }
     );
+  } else {
+    destroyChart('monthly');
   }
 
   const topGenres = genres.slice(0, 6);

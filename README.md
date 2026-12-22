@@ -11,7 +11,8 @@ A zero-build personal reading and audiobook tracker hosted statically on **GitHu
 
 ## ✨ Highlights
 
-- **Zero-Build Static Architecture**: `docs/` is 100% self-contained. `docs/app.js` reads `docs/books.json` directly and computes KPIs, uniform daily reading spread, and Chart.js visualizations client-side in `<1 ms` — no build artifacts or duplicated JSON payloads in Git.
+- **Zero-Build Static Architecture**: `docs/` is 100% self-contained. `docs/app.js` reads `docs/books.json` (or `docs/books-kasia.json`) directly and computes KPIs, uniform daily reading spread, and Chart.js visualizations client-side in `<1 ms` — no build artifacts or duplicated JSON payloads in Git.
+- **Multi-Reader Profile Switcher**: Toggle between **Artur** (`docs/books.json`, default) and **Kasia** (`docs/books-kasia.json`) right from the header, with bookmarkable `?reader=kasia` URL query parameter support.
 - **Print Books & Audiobooks**: Tracks both page counts and word counts for print/e-books alongside duration (`hours & minutes`) for audiobooks, plus ISBNs, languages, ratings, and locally cached cover thumbnails (`docs/covers/`).
 - **Interactive Analytics**: Cumulative dual-axis growth curve, uniform monthly reading volume bars, top genres, format split, and language distribution with dark/light theme support.
 
@@ -23,7 +24,8 @@ A zero-build personal reading and audiobook tracker hosted statically on **GitHu
 book_progress/
 ├── .github/workflows/deploy.yml  # CI: schema/unit tests + GitHub Pages deploy
 ├── docs/                         # Self-contained static web app (published root)
-│   ├── books.json                # Single source of truth for completed titles
+│   ├── books.json                # Default reading history (Artur)
+│   ├── books-kasia.json          # Second reader reading history (Kasia)
 │   ├── covers/                   # Locally cached cover thumbnails (<id>.jpg)
 │   ├── index.html                # Dashboard markup
 │   ├── style.css                 # Dark/light theme styles
@@ -38,12 +40,16 @@ book_progress/
 
 ## 📖 Adding Completed Books & Audiobooks
 
-Use `scripts/add_book.py` to fetch metadata by ISBN or title/author, cache the cover locally into `docs/covers/`, and update `docs/books.json`:
+Use `scripts/add_book.py` to fetch metadata by ISBN or title/author, cache the cover locally into `docs/covers/`, and update `docs/books.json` (or pass `--reader kasia` to update `docs/books-kasia.json`):
 
 ```bash
 # Add a completed print book by ISBN with explicit pages, word count, and Polish language
 python3 scripts/add_book.py "Dzieci ruiny" --isbn 978-83-8408-046-7 -a "Adrian Tchaikovsky" \
   -p 620 -w 135000 -l Polish --start 2026-11-19 --end 2026-12-15
+
+# Add a completed print book to Kasia's reading history (docs/books-kasia.json)
+python3 scripts/add_book.py "Osiedle marzeń" --reader kasia --isbn 978-83-65780-79-9 \
+  -a "Wojciech Chmielarz" -p 384 -w 90000 -l Polish --start 2026-11-06 --end 2026-12-02
 
 # Add a completed audiobook
 python3 scripts/add_book.py "Prince Caspian" -a "C.S. Lewis" -f audiobook --audio "4h 40m" \

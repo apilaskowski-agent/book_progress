@@ -21,7 +21,15 @@ import urllib.request
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, REPO_ROOT)
 
-from src.models import BOOKS_PATH, Book, load_books, save_books  # noqa: E402
+from src.models import (  # noqa: E402
+    BOOKS_PATH,
+    DEFAULT_READER,
+    READER_PATHS,
+    Book,
+    load_books,
+    resolve_books_path,
+    save_books,
+)
 
 USER_AGENT = "BookProgressApp/2.0"
 _POLISH_MAP = str.maketrans({"ł": "l", "Ł": "l"})
@@ -358,7 +366,20 @@ def add_or_update_book(
         if exact and exact.start_date != final_start:
             target_id = _allocate_next_reread_id(base_id, existing_books)
 
-    raw_cover = f"covers/{target_id}.jpg" if photo_path else (cover_url if cover_url is not None else online.get("cover_url"))
+    docs_dir = os.path.dirname(os.path.abspath(data_path))
+    cover_slug = target_id
+    if photo_path and not any(b.id == target_id for b in existing_books):
+        existing_cover = os.path.join(docs_dir, "covers", f"{target_id}.jpg")
+        stem = os.path.splitext(os.path.basename(data_path))[0]
+        if stem != "books" and os.path.exists(existing_cover):
+            prefix = slugify(stem.replace("books-", "")) or "alt"
+            cover_slug = f"{prefix}-{target_id}"
+
+    raw_cover = (
+        f"covers/{cover_slug}.jpg"
+        if photo_path
+        else (cover_url if cover_url is not None else online.get("cover_url"))
+    )
 
     book = Book(
         id=target_id,
@@ -384,7 +405,7 @@ def add_or_update_book(
         return book
 
     if photo_path:
-        book.cover_url = process_local_photo_cover(photo_path, target_id, data_path, crop_box=crop_box)
+        book.cover_url = process_local_photo_cover(photo_path, cover_slug, data_path, crop_box=crop_box)
     elif download_cover and raw_cover:
         book.cover_url = cache_cover_image(raw_cover, target_id, data_path)
 
@@ -404,8 +425,15 @@ def add_or_update_book(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Add or update a completed book in docs/books.json.")
+    parser = argparse.ArgumentParser(description="Add or update a completed book in a reader's docs/*.json file.")
     parser.add_argument("title", nargs="?", help="Book title (optional if --isbn resolves it)")
+    parser.add_argument(
+        "--reader",
+        choices=sorted(READER_PATHS.keys()),
+        default=DEFAULT_READER,
+        help=f"Target reader profile (default: {DEFAULT_READER})",
+    )
+    parser.add_argument("--file", dest="data_path", help="Explicit target JSON path (overrides --reader)")
     parser.add_argument("--isbn", help="ISBN-10 or ISBN-13")
     parser.add_argument("--author", "-a", help="Author name")
     parser.add_argument("--format", "-f", choices=["book", "audiobook"], default="book")
@@ -465,6 +493,7 @@ def main() -> None:
         reread=args.reread,
         book_id=args.id,
         dry_run=args.dry_run,
+        data_path=resolve_books_path(reader=args.reader, data_path=args.data_path),
     )
 
 

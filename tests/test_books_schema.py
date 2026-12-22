@@ -7,12 +7,39 @@ import os
 import tempfile
 import unittest
 
-from src.models import BOOKS_PATH, DOCS_DIR, Book, format_duration, is_valid_isbn, load_books, save_books
+from src.models import (
+    BOOKS_PATH,
+    DOCS_DIR,
+    KASIA_BOOKS_PATH,
+    READER_PATHS,
+    Book,
+    format_duration,
+    is_valid_isbn,
+    load_books,
+    resolve_books_path,
+    save_books,
+)
 
 
 class TestBooksSchema(unittest.TestCase):
+    def _assert_local_covers_valid(self, books, source_label: str) -> None:
+        for b in books:
+            if b.cover_url and not b.cover_url.startswith(("http://", "https://")):
+                cover_file = os.path.join(DOCS_DIR, b.cover_url)
+                self.assertTrue(
+                    os.path.isfile(cover_file),
+                    f"Missing local cover file for '{b.id}' ({source_label}): {cover_file}",
+                )
+                self.assertGreater(os.path.getsize(cover_file), 1000)
+                with open(cover_file, "rb") as cf:
+                    self.assertNotIn(
+                        b"Exif\x00\x00",
+                        cf.read(65536),
+                        f"Cover '{b.cover_url}' contains unstripped EXIF metadata",
+                    )
+
     def test_production_books_json_and_local_covers(self):
-        """Verify docs/books.json validates cleanly and all referenced local covers exist."""
+        """Verify all reader JSON files validate cleanly and all referenced local covers exist without EXIF."""
         books = load_books(BOOKS_PATH)
         self.assertGreaterEqual(len(books), 3)
 
@@ -27,17 +54,21 @@ class TestBooksSchema(unittest.TestCase):
             self.assertIsNotNone(b.word_count)
             self.assertIsNotNone(b.isbn)
 
-        for b in books:
-            if b.cover_url and not b.cover_url.startswith(("http://", "https://")):
-                cover_file = os.path.join(DOCS_DIR, b.cover_url)
-                self.assertTrue(os.path.isfile(cover_file), f"Missing local cover file for '{b.id}': {cover_file}")
-                self.assertGreater(os.path.getsize(cover_file), 1000)
-                with open(cover_file, "rb") as cf:
-                    self.assertNotIn(
-                        b"Exif\x00\x00",
-                        cf.read(65536),
-                        f"Cover '{b.cover_url}' contains unstripped EXIF metadata",
-                    )
+        kasia_books = load_books(KASIA_BOOKS_PATH)
+        self.assertGreaterEqual(len(kasia_books), 1)
+        self.assertIn("osiedle-marzen", {b.id for b in kasia_books})
+
+        for reader_key, json_path in READER_PATHS.items():
+            reader_books = load_books(json_path)
+            self._assert_local_covers_valid(reader_books, reader_key)
+
+    def test_resolve_books_path(self):
+        self.assertEqual(resolve_books_path(), BOOKS_PATH)
+        self.assertEqual(resolve_books_path("artur"), BOOKS_PATH)
+        self.assertEqual(resolve_books_path("Kasia"), KASIA_BOOKS_PATH)
+        self.assertEqual(resolve_books_path("kasia", data_path="/tmp/custom.json"), "/tmp/custom.json")
+        with self.assertRaises(ValueError):
+            resolve_books_path("unknown-reader")
 
     def test_isbn_validation(self):
         self.assertTrue(is_valid_isbn("978-83-8408-046-7"))
@@ -129,7 +160,7 @@ class TestBooksSchema(unittest.TestCase):
         """Ensure zero-build static files exist, contain required hooks, and have no legacy build artifacts."""
         self.assertFalse(os.path.exists(os.path.join(DOCS_DIR, "data.json")))
 
-        for filename in ("index.html", "style.css", "app.js", "favicon.svg", "books.json"):
+        for filename in ("index.html", "style.css", "app.js", "favicon.svg", "books.json", "books-kasia.json"):
             full_path = os.path.join(DOCS_DIR, filename)
             self.assertTrue(os.path.isfile(full_path), f"Missing docs/{filename}")
             self.assertGreater(os.path.getsize(full_path), 200)
@@ -139,6 +170,10 @@ class TestBooksSchema(unittest.TestCase):
 
         for hook in (
             'href="favicon.svg"',
+            'id="reader-switcher"',
+            'data-reader="artur"',
+            'data-reader="kasia"',
+            'id="active-data-file"',
             'id="kpi-books"',
             'id="kpi-pages"',
             'id="kpi-audio"',
@@ -158,7 +193,9 @@ class TestBooksSchema(unittest.TestCase):
 
         with open(os.path.join(DOCS_DIR, "app.js"), "r", encoding="utf-8") as f:
             js = f.read()
-        self.assertIn("fetch('books.json')", js)
+        self.assertIn("'books.json'", js)
+        self.assertIn("'books-kasia.json'", js)
+        self.assertIn("fetch(reader.file)", js)
         self.assertNotIn("data.json", js)
         self.assertIn("encodeURIComponent(", js)
         self.assertIn("coverImg.src = b.cover_url || FALLBACK_COVER;", js)

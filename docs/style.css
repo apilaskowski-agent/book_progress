@@ -94,7 +94,44 @@ body {
 .header-right {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 0.75rem;
+}
+
+.reader-switcher {
+  display: inline-flex;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-full);
+  padding: 3px;
+  gap: 3px;
+}
+
+.reader-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  padding: 0.35rem 0.85rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.reader-btn:hover {
+  color: var(--text-primary);
+}
+
+.reader-btn:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
+}
+
+.reader-btn.active {
+  background: var(--accent-blue);
+  color: #0f172a;
+  box-shadow: var(--shadow-sm);
 }
 
 .badge-sync {
@@ -596,6 +633,13 @@ body {
     flex-direction: column;
     align-items: flex-start;
     gap: 0.75rem;
+  }
+  .header-right {
+    width: 100%;
+    gap: 0.5rem;
+  }
+  #theme-toggle {
+    margin-left: auto;
   }
   .controls-bar {
     flex-direction: column;

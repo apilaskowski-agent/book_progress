@@ -255,6 +255,44 @@ class TestAddBook(unittest.TestCase):
             self.assertEqual(same.start_date, "2025-02-07")
             self.assertEqual(same.end_date, "2025-02-07")
 
+    @patch("scripts.add_book.process_local_photo_cover", side_effect=lambda p, bid, dp, crop_box=None: f"covers/{bid}.jpg")
+    def test_secondary_reader_photo_avoids_overwriting_existing_primary_cover(self, mock_proc):
+        with tempfile.TemporaryDirectory() as tmp:
+            covers_dir = os.path.join(tmp, "covers")
+            os.makedirs(covers_dir, exist_ok=True)
+            primary_cover = os.path.join(covers_dir, "diuna.jpg")
+            with open(primary_cover, "wb") as cf:
+                cf.write(b"\xff\xd8\xff\xe0primary-cover")
+
+            kasia_path = os.path.join(tmp, "books-kasia.json")
+            photo_file = os.path.join(tmp, "IMG_2000.JPG")
+            with open(photo_file, "wb") as pf:
+                pf.write(b"headerExif\x00\x00MM\x00*2026:12:02 19:00:00\x00")
+
+            added = add_or_update_book(
+                title="Diuna",
+                author="Frank Herbert",
+                pages=688,
+                language="Polish",
+                genres=["Sci-Fi"],
+                photo_path=photo_file,
+                data_path=kasia_path,
+            )
+            self.assertEqual(added.id, "diuna")
+            self.assertEqual(added.cover_url, "covers/kasia-diuna.jpg")
+            mock_proc.assert_called_once_with(photo_file, "kasia-diuna", kasia_path, crop_box=None)
+
+    @patch("scripts.add_book.add_or_update_book")
+    @patch("scripts.add_book.resolve_books_path", return_value="/tmp/books-kasia.json")
+    def test_cli_reader_flag_routes_to_resolved_path(self, mock_resolve, mock_add):
+        with patch(
+            "sys.argv",
+            ["add_book.py", "Osiedle marzeń", "--reader", "kasia", "-a", "Wojciech Chmielarz", "-p", "384"],
+        ):
+            add_book_main()
+        mock_resolve.assert_called_once_with(reader="kasia", data_path=None)
+        self.assertEqual(mock_add.call_args.kwargs["data_path"], "/tmp/books-kasia.json")
+
 
 if __name__ == "__main__":
     unittest.main()

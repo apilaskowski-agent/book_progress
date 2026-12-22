@@ -6,8 +6,8 @@ For project overview, directory layout, and CLI examples, see [README.md](README
 
 ## 1. Architectural Invariants (Zero-Build)
 
-1. **Single Source of Truth (`docs/books.json`)**:
-   - `docs/books.json` is the only database file in the repository and tracks **completed** books and audiobooks only.
+1. **Reader JSON Sources of Truth (`docs/books.json`, `docs/books-kasia.json`)**:
+   - `docs/books.json` (default: `artur`) and `docs/books-kasia.json` (`kasia`, selectable via the header switcher or `?reader=kasia`, and via `--reader kasia` in `scripts/add_book.py`) are the only database files in the repository and track **completed** books and audiobooks only.
    - Do **not** reintroduce `data/books.json`, `docs/data.json`, `build.py`, `src/builder.py`, or `src/analyzer.py`. Client-side analytics run directly in `docs/app.js`.
 2. **Persisted Schema (`src/models.py`)**:
    - Allowed keys per entry: `id`, `title`, `author`, `format` (`"book" | "audiobook"`), `isbn`, `start_date`, `end_date`, `pages`, `word_count`, `audio_length_minutes`, `language`, `rating`, `genres`, `cover_url`, `notes`.
