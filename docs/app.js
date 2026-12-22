@@ -238,18 +238,24 @@ function syncReaderUi() {
     btn.classList.toggle('active', isActive);
     btn.setAttribute('aria-pressed', String(isActive));
   });
+  const subtitle = document.getElementById('logo-subtitle');
+  if (subtitle) subtitle.textContent = `${reader.label} • Completed Books & Audiobooks`;
   const footerCode = document.getElementById('active-data-file');
   if (footerCode) footerCode.textContent = `docs/${reader.file}`;
 }
 
 function syncReaderUrl(readerKey) {
-  const url = new URL(window.location.href);
-  if (readerKey === DEFAULT_READER) {
-    url.searchParams.delete('reader');
-  } else {
-    url.searchParams.set('reader', readerKey);
+  try {
+    const url = new URL(window.location.href);
+    if (readerKey === DEFAULT_READER) {
+      url.searchParams.delete('reader');
+    } else {
+      url.searchParams.set('reader', readerKey);
+    }
+    window.history.replaceState(null, '', url);
+  } catch (_err) {
+    // Ignore history errors in restricted WebViews
   }
-  window.history.replaceState(null, '', url);
 }
 
 function setupEventListeners() {
@@ -322,7 +328,7 @@ async function loadBooks() {
   const reader = READERS[appState.activeReader] || READERS[DEFAULT_READER];
   const seq = ++appState.loadSeq;
   try {
-    const res = await fetch(reader.file);
+    const res = await fetch(reader.file, { cache: 'no-cache' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const raw = await res.json();
     if (seq !== appState.loadSeq) return;
