@@ -292,6 +292,28 @@ def _allocate_next_reread_id(base_id: str, existing_books: List[Book]) -> str:
     return f"{base_id}-{max(suffixes) + 1}"
 
 
+_LOCAL_COVER_RE = re.compile(r"^covers/([a-z0-9_-]+)\.jpg$")
+
+
+def _resolve_cover_slug(target_id: str, existing_books: List[Book], data_path: str) -> str:
+    """Reuse a record's existing local cover slug on updates, or namespace symmetrically on cross-reader collision."""
+    existing_entry = next((b for b in existing_books if b.id == target_id), None)
+    if existing_entry and existing_entry.cover_url:
+        match = _LOCAL_COVER_RE.fullmatch(existing_entry.cover_url.strip())
+        if match:
+            return match.group(1)
+
+    docs_dir = os.path.dirname(os.path.abspath(data_path))
+    default_cover = os.path.join(docs_dir, "covers", f"{target_id}.jpg")
+    if not os.path.exists(default_cover):
+        return target_id
+
+    stem = os.path.splitext(os.path.basename(data_path))[0]
+    raw_prefix = DEFAULT_READER if stem == "books" else (stem.removeprefix("books-") or "alt")
+    prefix = slugify(raw_prefix) or DEFAULT_READER
+    return f"{prefix}-{target_id}"
+
+
 def add_or_update_book(
     title: Optional[str] = None,
     author: Optional[str] = None,
@@ -366,15 +388,7 @@ def add_or_update_book(
         if exact and exact.start_date != final_start:
             target_id = _allocate_next_reread_id(base_id, existing_books)
 
-    docs_dir = os.path.dirname(os.path.abspath(data_path))
-    cover_slug = target_id
-    if photo_path and not any(b.id == target_id for b in existing_books):
-        existing_cover = os.path.join(docs_dir, "covers", f"{target_id}.jpg")
-        stem = os.path.splitext(os.path.basename(data_path))[0]
-        if stem != "books" and os.path.exists(existing_cover):
-            prefix = slugify(stem.replace("books-", "")) or "alt"
-            cover_slug = f"{prefix}-{target_id}"
-
+    cover_slug = _resolve_cover_slug(target_id, existing_books, data_path)
     raw_cover = (
         f"covers/{cover_slug}.jpg"
         if photo_path
@@ -407,7 +421,7 @@ def add_or_update_book(
     if photo_path:
         book.cover_url = process_local_photo_cover(photo_path, cover_slug, data_path, crop_box=crop_box)
     elif download_cover and raw_cover:
-        book.cover_url = cache_cover_image(raw_cover, target_id, data_path)
+        book.cover_url = cache_cover_image(raw_cover, cover_slug, data_path)
 
     replaced = False
     for idx, item in enumerate(existing_books):

@@ -298,6 +298,26 @@ function setupEventListeners() {
   });
 }
 
+function resetDashboardOnError() {
+  appState.books = [];
+  appState.analytics = null;
+
+  document.getElementById('kpi-books').textContent = '-';
+  document.getElementById('kpi-books-sub').textContent = 'Print & Audio';
+  document.getElementById('kpi-pages').textContent = '-';
+  document.getElementById('kpi-audio').textContent = '-';
+  document.getElementById('kpi-words').textContent = '-';
+  document.getElementById('last-updated').textContent = 'Failed to load';
+
+  document.getElementById('count-all').textContent = '0';
+  document.getElementById('count-books').textContent = '0';
+  document.getElementById('count-audio').textContent = '0';
+
+  Object.keys(appState.charts).forEach(destroyChart);
+  document.getElementById('yearly-sections-container').innerHTML =
+    '<div class="empty-state">Failed to load reading history.</div>';
+}
+
 async function loadBooks() {
   const reader = READERS[appState.activeReader] || READERS[DEFAULT_READER];
   const seq = ++appState.loadSeq;
@@ -312,8 +332,7 @@ async function loadBooks() {
   } catch (err) {
     if (seq !== appState.loadSeq) return;
     console.error(`Failed to load ${reader.file}:`, err);
-    document.getElementById('yearly-sections-container').innerHTML =
-      '<div class="empty-state">Failed to load reading history.</div>';
+    resetDashboardOnError();
   }
 }
 
@@ -360,6 +379,7 @@ function summarizeBooks(books) {
 }
 
 function renderYearlySections() {
+  if (!appState.analytics) return;
   const container = document.getElementById('yearly-sections-container');
   container.innerHTML = '';
 

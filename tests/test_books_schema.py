@@ -196,6 +196,7 @@ class TestBooksSchema(unittest.TestCase):
         self.assertIn("'books.json'", js)
         self.assertIn("'books-kasia.json'", js)
         self.assertIn("fetch(reader.file)", js)
+        self.assertIn("function resetDashboardOnError(", js)
         self.assertNotIn("data.json", js)
         self.assertIn("encodeURIComponent(", js)
         self.assertIn("coverImg.src = b.cover_url || FALLBACK_COVER;", js)

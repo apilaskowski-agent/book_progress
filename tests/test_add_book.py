@@ -255,8 +255,9 @@ class TestAddBook(unittest.TestCase):
             self.assertEqual(same.start_date, "2025-02-07")
             self.assertEqual(same.end_date, "2025-02-07")
 
+    @patch("scripts.add_book.cache_cover_image", side_effect=lambda url, bid, dp: f"covers/{bid}.jpg" if url else None)
     @patch("scripts.add_book.process_local_photo_cover", side_effect=lambda p, bid, dp, crop_box=None: f"covers/{bid}.jpg")
-    def test_secondary_reader_photo_avoids_overwriting_existing_primary_cover(self, mock_proc):
+    def test_symmetric_cover_collision_protection_across_updates_and_remote_covers(self, mock_proc, mock_cache):
         with tempfile.TemporaryDirectory() as tmp:
             covers_dir = os.path.join(tmp, "covers")
             os.makedirs(covers_dir, exist_ok=True)
@@ -269,6 +270,7 @@ class TestAddBook(unittest.TestCase):
             with open(photo_file, "wb") as pf:
                 pf.write(b"headerExif\x00\x00MM\x00*2026:12:02 19:00:00\x00")
 
+            # 1) Secondary reader adding photo when covers/diuna.jpg exists namespaces to kasia-diuna
             added = add_or_update_book(
                 title="Diuna",
                 author="Frank Herbert",
@@ -281,6 +283,44 @@ class TestAddBook(unittest.TestCase):
             self.assertEqual(added.id, "diuna")
             self.assertEqual(added.cover_url, "covers/kasia-diuna.jpg")
             mock_proc.assert_called_once_with(photo_file, "kasia-diuna", kasia_path, crop_box=None)
+
+            # 2) Updating that collided record (e.g. refining --crop) preserves covers/kasia-diuna.jpg
+            mock_proc.reset_mock()
+            updated = add_or_update_book(
+                title="Diuna",
+                author="Frank Herbert",
+                pages=688,
+                language="Polish",
+                genres=["Sci-Fi"],
+                photo_path=photo_file,
+                crop_box=(0.1, 0.1, 0.9, 0.9),
+                data_path=kasia_path,
+            )
+            self.assertEqual(updated.cover_url, "covers/kasia-diuna.jpg")
+            mock_proc.assert_called_once_with(
+                photo_file, "kasia-diuna", kasia_path, crop_box=(0.1, 0.1, 0.9, 0.9)
+            )
+
+            # 3) Symmetric direction: secondary reader owns covers/osiedle-marzen.jpg first, then primary adds same book
+            secondary_first_cover = os.path.join(covers_dir, "osiedle-marzen.jpg")
+            with open(secondary_first_cover, "wb") as cf:
+                cf.write(b"\xff\xd8\xff\xe0secondary-cover")
+            primary_path = os.path.join(tmp, "books.json")
+
+            primary_added = add_or_update_book(
+                title="Osiedle marzeń",
+                author="Wojciech Chmielarz",
+                pages=384,
+                language="Polish",
+                genres=["Crime"],
+                cover_url="https://example.com/osiedle.jpg",
+                data_path=primary_path,
+            )
+            self.assertEqual(primary_added.id, "osiedle-marzen")
+            self.assertEqual(primary_added.cover_url, "covers/artur-osiedle-marzen.jpg")
+            mock_cache.assert_called_once_with(
+                "https://example.com/osiedle.jpg", "artur-osiedle-marzen", primary_path
+            )
 
     @patch("scripts.add_book.add_or_update_book")
     @patch("scripts.add_book.resolve_books_path", return_value="/tmp/books-kasia.json")
