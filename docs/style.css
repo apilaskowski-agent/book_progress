@@ -62,6 +62,11 @@ body {
   padding: 1.5rem 1rem 3rem;
 }
 
+button,
+input {
+  font-family: inherit;
+}
+
 .app-container {
   max-width: 1080px;
   margin: 0 auto;
@@ -100,26 +105,55 @@ body {
 
 .reader-switcher {
   display: inline-flex;
+  align-items: center;
+  height: 38px;
   background: var(--bg-secondary);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-full);
   padding: 3px;
   gap: 3px;
+  box-shadow: var(--shadow-sm);
 }
 
 .reader-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  height: 30px;
   background: transparent;
-  border: none;
+  border: 1px solid transparent;
   color: var(--text-secondary);
-  padding: 0.35rem 0.85rem;
+  padding: 0 0.8rem 0 0.32rem;
   font-size: 0.8rem;
-  font-weight: 700;
+  font-weight: 600;
+  letter-spacing: 0.01em;
   border-radius: var(--radius-full);
   cursor: pointer;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+
+.reader-avatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 800;
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
   transition: var(--transition);
 }
 
 .reader-btn:hover {
+  color: var(--text-primary);
+}
+
+.reader-btn:hover .reader-avatar {
   color: var(--text-primary);
 }
 
@@ -129,17 +163,36 @@ body {
 }
 
 .reader-btn.active {
-  background: var(--accent-blue);
-  color: #0f172a;
+  background: rgba(56, 189, 248, 0.16);
+  border-color: rgba(56, 189, 248, 0.42);
+  color: var(--text-primary);
   box-shadow: var(--shadow-sm);
 }
 
+.reader-btn.active .reader-avatar {
+  background: var(--accent-blue);
+  color: #0f172a;
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.35);
+}
+
+.reader-btn[data-reader="kasia"].active {
+  background: rgba(168, 85, 247, 0.16);
+  border-color: rgba(168, 85, 247, 0.42);
+}
+
+.reader-btn[data-reader="kasia"].active .reader-avatar {
+  background: var(--accent-purple);
+  color: #ffffff;
+  box-shadow: 0 0 8px rgba(168, 85, 247, 0.35);
+}
+
 .badge-sync {
+  height: 38px;
   font-size: 0.75rem;
   font-weight: 600;
   background: var(--bg-secondary);
   color: var(--text-secondary);
-  padding: 0.35rem 0.75rem;
+  padding: 0 0.85rem;
   border-radius: var(--radius-full);
   border: 1px solid var(--border-color);
   display: inline-flex;
@@ -162,8 +215,8 @@ body {
   background: var(--bg-secondary);
   border: 1px solid var(--border-color);
   color: var(--text-primary);
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
   border-radius: var(--radius-full);
   display: flex;
   align-items: center;

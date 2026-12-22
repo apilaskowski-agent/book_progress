@@ -170,9 +170,12 @@ class TestBooksSchema(unittest.TestCase):
 
         for hook in (
             'href="favicon.svg"',
+            'href="style.css?v=',
+            'src="app.js?v=',
             'id="reader-switcher"',
             'data-reader="artur"',
             'data-reader="kasia"',
+            'id="logo-subtitle"',
             'id="active-data-file"',
             'id="kpi-books"',
             'id="kpi-pages"',
@@ -195,7 +198,7 @@ class TestBooksSchema(unittest.TestCase):
             js = f.read()
         self.assertIn("'books.json'", js)
         self.assertIn("'books-kasia.json'", js)
-        self.assertIn("fetch(reader.file)", js)
+        self.assertIn("fetch(reader.file, { cache: 'no-cache' })", js)
         self.assertIn("function resetDashboardOnError(", js)
         self.assertNotIn("data.json", js)
         self.assertIn("encodeURIComponent(", js)
