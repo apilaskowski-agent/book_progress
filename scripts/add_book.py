@@ -21,7 +21,15 @@ import urllib.request
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, REPO_ROOT)
 
-from src.models import BOOKS_PATH, Book, load_books, save_books  # noqa: E402
+from src.models import (  # noqa: E402
+    BOOKS_PATH,
+    DEFAULT_READER,
+    READER_PATHS,
+    Book,
+    load_books,
+    resolve_books_path,
+    save_books,
+)
 
 USER_AGENT = "BookProgressApp/2.0"
 _POLISH_MAP = str.maketrans({"ł": "l", "Ł": "l"})
@@ -284,6 +292,28 @@ def _allocate_next_reread_id(base_id: str, existing_books: List[Book]) -> str:
     return f"{base_id}-{max(suffixes) + 1}"
 
 
+_LOCAL_COVER_RE = re.compile(r"^covers/([a-z0-9_-]+)\.jpg$")
+
+
+def _resolve_cover_slug(target_id: str, existing_books: List[Book], data_path: str) -> str:
+    """Reuse a record's existing local cover slug on updates, or namespace symmetrically on cross-reader collision."""
+    existing_entry = next((b for b in existing_books if b.id == target_id), None)
+    if existing_entry and existing_entry.cover_url:
+        match = _LOCAL_COVER_RE.fullmatch(existing_entry.cover_url.strip())
+        if match:
+            return match.group(1)
+
+    docs_dir = os.path.dirname(os.path.abspath(data_path))
+    default_cover = os.path.join(docs_dir, "covers", f"{target_id}.jpg")
+    if not os.path.exists(default_cover):
+        return target_id
+
+    stem = os.path.splitext(os.path.basename(data_path))[0]
+    raw_prefix = DEFAULT_READER if stem == "books" else (stem.removeprefix("books-") or "alt")
+    prefix = slugify(raw_prefix) or DEFAULT_READER
+    return f"{prefix}-{target_id}"
+
+
 def add_or_update_book(
     title: Optional[str] = None,
     author: Optional[str] = None,
@@ -358,7 +388,12 @@ def add_or_update_book(
         if exact and exact.start_date != final_start:
             target_id = _allocate_next_reread_id(base_id, existing_books)
 
-    raw_cover = f"covers/{target_id}.jpg" if photo_path else (cover_url if cover_url is not None else online.get("cover_url"))
+    cover_slug = _resolve_cover_slug(target_id, existing_books, data_path)
+    raw_cover = (
+        f"covers/{cover_slug}.jpg"
+        if photo_path
+        else (cover_url if cover_url is not None else online.get("cover_url"))
+    )
 
     book = Book(
         id=target_id,
@@ -384,9 +419,9 @@ def add_or_update_book(
         return book
 
     if photo_path:
-        book.cover_url = process_local_photo_cover(photo_path, target_id, data_path, crop_box=crop_box)
+        book.cover_url = process_local_photo_cover(photo_path, cover_slug, data_path, crop_box=crop_box)
     elif download_cover and raw_cover:
-        book.cover_url = cache_cover_image(raw_cover, target_id, data_path)
+        book.cover_url = cache_cover_image(raw_cover, cover_slug, data_path)
 
     replaced = False
     for idx, item in enumerate(existing_books):
@@ -404,8 +439,15 @@ def add_or_update_book(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Add or update a completed book in docs/books.json.")
+    parser = argparse.ArgumentParser(description="Add or update a completed book in a reader's docs/*.json file.")
     parser.add_argument("title", nargs="?", help="Book title (optional if --isbn resolves it)")
+    parser.add_argument(
+        "--reader",
+        choices=sorted(READER_PATHS.keys()),
+        default=DEFAULT_READER,
+        help=f"Target reader profile (default: {DEFAULT_READER})",
+    )
+    parser.add_argument("--file", dest="data_path", help="Explicit target JSON path (overrides --reader)")
     parser.add_argument("--isbn", help="ISBN-10 or ISBN-13")
     parser.add_argument("--author", "-a", help="Author name")
     parser.add_argument("--format", "-f", choices=["book", "audiobook"], default="book")
@@ -465,6 +507,7 @@ def main() -> None:
         reread=args.reread,
         book_id=args.id,
         dry_run=args.dry_run,
+        data_path=resolve_books_path(reader=args.reader, data_path=args.data_path),
     )
 
 
