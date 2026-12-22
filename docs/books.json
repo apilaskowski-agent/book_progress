@@ -2687,5 +2687,26 @@
     ],
     "cover_url": "covers/dzieci-ruiny.jpg",
     "notes": "Dzieci czasu #2 (Wydawnictwo Vesper, tłum. Tomasz Chyrzyński)"
+  },
+  {
+    "id": "of-all-the-sniffs-i-love-the-most",
+    "title": "Of All the Sniffs I Love the Most",
+    "author": "Tucker Budzyn",
+    "format": "book",
+    "isbn": "979-8-95103502-8",
+    "start_date": "2026-12-22",
+    "end_date": "2026-12-22",
+    "pages": 40,
+    "word_count": 500,
+    "audio_length_minutes": null,
+    "language": "English",
+    "rating": null,
+    "genres": [
+      "Illustrated",
+      "Humor",
+      "Fiction"
+    ],
+    "cover_url": "covers/of-all-the-sniffs-i-love-the-most.jpg",
+    "notes": "Cedar & Stone Publishing House (Hardcover), il. Keri Green"
   }
 ]
