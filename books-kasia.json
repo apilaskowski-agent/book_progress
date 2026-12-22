@@ -1,0 +1,23 @@
+[
+  {
+    "id": "osiedle-marzen",
+    "title": "Osiedle marzeń",
+    "author": "Wojciech Chmielarz",
+    "format": "book",
+    "isbn": "978-83-65780-79-9",
+    "start_date": "2026-11-06",
+    "end_date": "2026-12-02",
+    "pages": 384,
+    "word_count": 90000,
+    "audio_length_minutes": null,
+    "language": "Polish",
+    "rating": null,
+    "genres": [
+      "Crime",
+      "Mystery",
+      "Thriller"
+    ],
+    "cover_url": "covers/osiedle-marzen.jpg",
+    "notes": "Komisarz Jakub Mortka #4 (Wydawnictwo Marginesy)"
+  }
+]

@@ -18,6 +18,10 @@
         <p class="logo-subtitle">Completed Books &amp; Audiobooks</p>
       </div>
       <div class="header-right">
+        <div class="reader-switcher" id="reader-switcher" role="group" aria-label="Select reader">
+          <button type="button" class="reader-btn active" data-reader="artur" aria-pressed="true">Artur</button>
+          <button type="button" class="reader-btn" data-reader="kasia" aria-pressed="false">Kasia</button>
+        </div>
         <span class="badge-sync" id="last-updated">Last entry: Loading...</span>
         <button id="theme-toggle" class="btn-icon" aria-label="Toggle theme">
           <span class="theme-icon">🌙</span>
@@ -124,7 +128,7 @@
     <section id="yearly-sections-container"></section>
 
     <footer class="footer">
-      <p>Zero-build static tracker on GitHub Pages • Data in <code>docs/books.json</code></p>
+      <p>Zero-build static tracker on GitHub Pages • Data in <code id="active-data-file">docs/books.json</code></p>
     </footer>
   </div>
 
