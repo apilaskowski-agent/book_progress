@@ -7,7 +7,7 @@
   <meta name="description" content="Personal reading and audiobook analytics dashboard.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="apple-touch-icon" href="favicon.svg">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 </head>
 <body>
@@ -15,12 +15,18 @@
     <header class="header">
       <div class="header-left">
         <h1 class="logo-title">📚 Book Progress</h1>
-        <p class="logo-subtitle">Completed Books &amp; Audiobooks</p>
+        <p class="logo-subtitle" id="logo-subtitle">Completed Books &amp; Audiobooks</p>
       </div>
       <div class="header-right">
         <div class="reader-switcher" id="reader-switcher" role="group" aria-label="Select reader">
-          <button type="button" class="reader-btn active" data-reader="artur" aria-pressed="true">Artur</button>
-          <button type="button" class="reader-btn" data-reader="kasia" aria-pressed="false">Kasia</button>
+          <button type="button" class="reader-btn active" data-reader="artur" aria-pressed="true">
+            <span class="reader-avatar" aria-hidden="true">A</span>
+            <span class="reader-name">Artur</span>
+          </button>
+          <button type="button" class="reader-btn" data-reader="kasia" aria-pressed="false">
+            <span class="reader-avatar" aria-hidden="true">K</span>
+            <span class="reader-name">Kasia</span>
+          </button>
         </div>
         <span class="badge-sync" id="last-updated">Last entry: Loading...</span>
         <button id="theme-toggle" class="btn-icon" aria-label="Toggle theme">
@@ -132,6 +138,6 @@
     </footer>
   </div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>
