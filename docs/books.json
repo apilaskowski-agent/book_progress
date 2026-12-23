@@ -2211,6 +2211,46 @@
     "notes": "Media Rodzina (pierwsze wydanie scenariusza)"
   },
   {
+    "id": "harry-potter-and-the-order-of-the-phoenix",
+    "title": "Harry Potter and the Order of the Phoenix",
+    "author": "J.K. Rowling",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2026-01-01",
+    "end_date": "2026-01-05",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 1741,
+    "language": "English",
+    "rating": null,
+    "genres": [
+      "Fantasy",
+      "Young Adult"
+    ],
+    "cover_url": "covers/harry-potter-and-the-order-of-the-phoenix.jpg",
+    "notes": "Harry Potter #5 (Pottermore Publishing, read by Stephen Fry)"
+  },
+  {
+    "id": "harry-potter-and-the-half-blood-prince",
+    "title": "Harry Potter and the Half-Blood Prince",
+    "author": "J.K. Rowling",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2026-01-06",
+    "end_date": "2026-01-09",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 1231,
+    "language": "English",
+    "rating": null,
+    "genres": [
+      "Fantasy",
+      "Young Adult"
+    ],
+    "cover_url": "covers/harry-potter-and-the-half-blood-prince.jpg",
+    "notes": "Harry Potter #6 (Pottermore Publishing, read by Stephen Fry)"
+  },
+  {
     "id": "zalobne-opaski",
     "title": "Żałobne opaski",
     "author": "Brandon Sanderson",
@@ -2230,6 +2270,46 @@
     ],
     "cover_url": "covers/zalobne-opaski.jpg",
     "notes": "Z mgły zrodzony Era 2 #3 (Wydawnictwo MAG, oprawa twarda, tłum. Anna Studniarek)"
+  },
+  {
+    "id": "harry-potter-and-the-deathly-hallows",
+    "title": "Harry Potter and the Deathly Hallows",
+    "author": "J.K. Rowling",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2026-01-10",
+    "end_date": "2026-01-13",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 1439,
+    "language": "English",
+    "rating": null,
+    "genres": [
+      "Fantasy",
+      "Young Adult"
+    ],
+    "cover_url": "covers/harry-potter-and-the-deathly-hallows.jpg",
+    "notes": "Harry Potter #7 (Pottermore Publishing, read by Stephen Fry)"
+  },
+  {
+    "id": "harry-potter-and-the-prisoner-of-azkaban-2",
+    "title": "Harry Potter and the Prisoner of Azkaban",
+    "author": "J.K. Rowling",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2026-01-14",
+    "end_date": "2026-01-18",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 723,
+    "language": "English",
+    "rating": null,
+    "genres": [
+      "Fantasy",
+      "Young Adult"
+    ],
+    "cover_url": "covers/harry-potter-and-the-prisoner-of-azkaban-2.jpg",
+    "notes": "Harry Potter #3 (Pottermore Publishing, read by Stephen Fry)"
   },
   {
     "id": "dzieci-diuny",
@@ -2253,6 +2333,27 @@
     "notes": "Kroniki Diuny #3 (Dom Wydawniczy Rebis, oprawa twarda, tłum. Marek Marszał)"
   },
   {
+    "id": "the-running-grave-2",
+    "title": "The Running Grave",
+    "author": "Robert Galbraith",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2026-01-19",
+    "end_date": "2026-01-31",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 2054,
+    "language": "English",
+    "rating": null,
+    "genres": [
+      "Mystery",
+      "Crime",
+      "Thriller"
+    ],
+    "cover_url": "covers/the-running-grave-2.jpg",
+    "notes": "Cormoran Strike #7 (Sphere, read by Robert Glenister)"
+  },
+  {
     "id": "slepowidzenie",
     "title": "Ślepowidzenie",
     "author": "Peter Watts",
@@ -2272,6 +2373,65 @@
     ],
     "cover_url": "covers/slepowidzenie.jpg",
     "notes": "Wydawnictwo MAG (oprawa twarda), tłum. Wojciech Próchniewicz"
+  },
+  {
+    "id": "yellowface",
+    "title": "Yellowface",
+    "author": "Rebecca F. Kuang",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2026-02-01",
+    "end_date": "2026-02-05",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 518,
+    "language": "English",
+    "rating": null,
+    "genres": [
+      "Fiction",
+      "Satire",
+      "Contemporary"
+    ],
+    "cover_url": "covers/yellowface.jpg",
+    "notes": "Borough Press / HarperAudio, read by Helen Laser"
+  },
+  {
+    "id": "achaja-tom-i",
+    "title": "Achaja. Tom I",
+    "author": "Andrzej Ziemiański",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2026-02-06",
+    "end_date": "2026-02-28",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 1201,
+    "language": "Polish",
+    "rating": null,
+    "genres": [
+      "Fantasy"
+    ],
+    "cover_url": "covers/achaja-tom-i.jpg",
+    "notes": "Achaja #1 (Fabryka Słów, czyta Joanna Jeżewska)"
+  },
+  {
+    "id": "achaja-tom-ii",
+    "title": "Achaja. Tom II",
+    "author": "Andrzej Ziemiański",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2026-03-01",
+    "end_date": "2026-03-05",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 1160,
+    "language": "Polish",
+    "rating": null,
+    "genres": [
+      "Fantasy"
+    ],
+    "cover_url": "covers/achaja-tom-ii.jpg",
+    "notes": "Achaja #2 (Fabryka Słów, czyta Joanna Jeżewska)"
   },
   {
     "id": "the-hallmarked-man",
@@ -2295,6 +2455,63 @@
     "notes": "Cormoran Strike #8 (Sphere Hardcover)"
   },
   {
+    "id": "achaja-tom-iii",
+    "title": "Achaja. Tom III",
+    "author": "Andrzej Ziemiański",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2026-03-06",
+    "end_date": "2026-03-12",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 710,
+    "language": "Polish",
+    "rating": null,
+    "genres": [
+      "Fantasy"
+    ],
+    "cover_url": "covers/achaja-tom-iii.jpg",
+    "notes": "Achaja #3 (Fabryka Słów, czyta Joanna Jeżewska)"
+  },
+  {
+    "id": "pomnik-cesarzowej-achai-tom-i",
+    "title": "Pomnik Cesarzowej Achai. Tom I",
+    "author": "Andrzej Ziemiański",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2026-03-12",
+    "end_date": "2026-03-12",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 1170,
+    "language": "Polish",
+    "rating": null,
+    "genres": [
+      "Fantasy"
+    ],
+    "cover_url": "covers/pomnik-cesarzowej-achai-tom-i.jpg",
+    "notes": "Pomnik Cesarzowej Achai #1 (Fabryka Słów, czyta Wojciech Żołądkowicz)"
+  },
+  {
+    "id": "pomnik-cesarzowej-achai-tom-iii",
+    "title": "Pomnik Cesarzowej Achai. Tom III",
+    "author": "Andrzej Ziemiański",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2026-03-13",
+    "end_date": "2026-04-22",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 1326,
+    "language": "Polish",
+    "rating": null,
+    "genres": [
+      "Fantasy"
+    ],
+    "cover_url": "covers/pomnik-cesarzowej-achai-tom-iii.jpg",
+    "notes": "Pomnik Cesarzowej Achai #3 (Fabryka Słów, czyta Wojciech Żołądkowicz)"
+  },
+  {
     "id": "bezkresna-ciemnosc",
     "title": "Bezkresna ciemność",
     "author": "Christopher Ruocchio",
@@ -2313,6 +2530,25 @@
     ],
     "cover_url": "covers/bezkresna-ciemnosc.jpg",
     "notes": "Pożeracz Słońc #2 (Dom Wydawniczy Rebis)"
+  },
+  {
+    "id": "pomnik-cesarzowej-achai-tom-iv",
+    "title": "Pomnik Cesarzowej Achai. Tom IV",
+    "author": "Andrzej Ziemiański",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2026-04-23",
+    "end_date": "2026-05-04",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 1257,
+    "language": "Polish",
+    "rating": null,
+    "genres": [
+      "Fantasy"
+    ],
+    "cover_url": "covers/pomnik-cesarzowej-achai-tom-iv.jpg",
+    "notes": "Pomnik Cesarzowej Achai #4 (Fabryka Słów, czyta Wojciech Żołądkowicz)"
   },
   {
     "id": "wedrujaca-ziemia",
@@ -2336,6 +2572,25 @@
     "notes": "Dom Wydawniczy Rebis, tłum. Andrzej Jankowski"
   },
   {
+    "id": "pomnik-cesarzowej-achai-tom-v",
+    "title": "Pomnik Cesarzowej Achai. Tom V",
+    "author": "Andrzej Ziemiański",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2026-05-05",
+    "end_date": "2026-05-17",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 1686,
+    "language": "Polish",
+    "rating": null,
+    "genres": [
+      "Fantasy"
+    ],
+    "cover_url": "covers/pomnik-cesarzowej-achai-tom-v.jpg",
+    "notes": "Pomnik Cesarzowej Achai #5 (Fabryka Słów, czyta Wojciech Żołądkowicz)"
+  },
+  {
     "id": "zaginiony-metal",
     "title": "Zaginiony metal",
     "author": "Brandon Sanderson",
@@ -2357,6 +2612,66 @@
     "notes": "Z mgły zrodzony Era 2 #4 (Wydawnictwo MAG, oprawa twarda, tłum. Anna Studniarek)"
   },
   {
+    "id": "harry-potter-and-the-philosophers-stone",
+    "title": "Harry Potter and the Philosopher's Stone",
+    "author": "J.K. Rowling",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2026-05-18",
+    "end_date": "2026-05-23",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 505,
+    "language": "English",
+    "rating": null,
+    "genres": [
+      "Fantasy",
+      "Young Adult"
+    ],
+    "cover_url": "covers/harry-potter-and-the-philosophers-stone.jpg",
+    "notes": "Harry Potter #1 (Pottermore Publishing, read by Stephen Fry)"
+  },
+  {
+    "id": "harry-potter-and-the-chamber-of-secrets-2",
+    "title": "Harry Potter and the Chamber of Secrets",
+    "author": "J.K. Rowling",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2026-05-24",
+    "end_date": "2026-05-27",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 583,
+    "language": "English",
+    "rating": null,
+    "genres": [
+      "Fantasy",
+      "Young Adult"
+    ],
+    "cover_url": "covers/harry-potter-and-the-chamber-of-secrets-2.jpg",
+    "notes": "Harry Potter #2 (Pottermore Publishing, read by Stephen Fry)"
+  },
+  {
+    "id": "harry-potter-and-the-prisoner-of-azkaban-3",
+    "title": "Harry Potter and the Prisoner of Azkaban",
+    "author": "J.K. Rowling",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2026-05-28",
+    "end_date": "2026-06-03",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 723,
+    "language": "English",
+    "rating": null,
+    "genres": [
+      "Fantasy",
+      "Young Adult"
+    ],
+    "cover_url": "covers/harry-potter-and-the-prisoner-of-azkaban-3.jpg",
+    "notes": "Harry Potter #3 (Pottermore Publishing, read by Stephen Fry)"
+  },
+  {
     "id": "oko-potwora",
     "title": "Oko potwora",
     "author": "Jacek Dukaj",
@@ -2375,6 +2690,26 @@
     ],
     "cover_url": "covers/oko-potwora.jpg",
     "notes": "Wydawnictwo Literackie (oprawa twarda)"
+  },
+  {
+    "id": "harry-potter-and-the-goblet-of-fire",
+    "title": "Harry Potter and the Goblet of Fire",
+    "author": "J.K. Rowling",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2026-06-04",
+    "end_date": "2026-06-08",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 1254,
+    "language": "English",
+    "rating": null,
+    "genres": [
+      "Fantasy",
+      "Young Adult"
+    ],
+    "cover_url": "covers/harry-potter-and-the-goblet-of-fire.jpg",
+    "notes": "Harry Potter #4 (Pottermore Publishing, read by Stephen Fry)"
   },
   {
     "id": "dungeon-crawler-carl",
@@ -2398,6 +2733,27 @@
     "notes": "Dungeon Crawler Carl #1 (Wydawnictwo Czarna Owca, oprawa twarda, tłum. Sara Manasterska)"
   },
   {
+    "id": "the-hunger-games",
+    "title": "The Hunger Games",
+    "author": "Suzanne Collins",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2026-06-09",
+    "end_date": "2026-06-13",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 671,
+    "language": "English",
+    "rating": null,
+    "genres": [
+      "Sci-Fi",
+      "Dystopian",
+      "Young Adult"
+    ],
+    "cover_url": "covers/the-hunger-games.jpg",
+    "notes": "The Hunger Games #1 (Scholastic Audio, read by Carolyn McCormick)"
+  },
+  {
     "id": "ballada-ptakow-i-wezy",
     "title": "Ballada ptaków i węży",
     "author": "Suzanne Collins",
@@ -2416,6 +2772,27 @@
     ],
     "cover_url": "covers/ballada-ptakow-i-wezy.jpg",
     "notes": "Igrzyska śmierci #0 (Media Rodzina)"
+  },
+  {
+    "id": "catching-fire",
+    "title": "Catching Fire",
+    "author": "Suzanne Collins",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2026-06-14",
+    "end_date": "2026-06-20",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 697,
+    "language": "English",
+    "rating": null,
+    "genres": [
+      "Sci-Fi",
+      "Dystopian",
+      "Young Adult"
+    ],
+    "cover_url": "covers/catching-fire.jpg",
+    "notes": "The Hunger Games #2 (Scholastic Audio, read by Carolyn McCormick)"
   },
   {
     "id": "miasto-tanczacego-karpia",
@@ -2439,6 +2816,48 @@
     "notes": "Książka-gra + Podróżnik (Wydawnictwo Dwie Siostry)"
   },
   {
+    "id": "mockingjay",
+    "title": "Mockingjay",
+    "author": "Suzanne Collins",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2026-06-21",
+    "end_date": "2026-06-24",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 701,
+    "language": "English",
+    "rating": null,
+    "genres": [
+      "Sci-Fi",
+      "Dystopian",
+      "Young Adult"
+    ],
+    "cover_url": "covers/mockingjay.jpg",
+    "notes": "The Hunger Games #3 (Scholastic Audio, read by Carolyn McCormick)"
+  },
+  {
+    "id": "brave-new-world",
+    "title": "Brave New World",
+    "author": "Aldous Huxley",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2026-06-25",
+    "end_date": "2026-06-29",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 480,
+    "language": "English",
+    "rating": null,
+    "genres": [
+      "Sci-Fi",
+      "Dystopian",
+      "Classics"
+    ],
+    "cover_url": "covers/brave-new-world.jpg",
+    "notes": "BookBeat English unabridged edition"
+  },
+  {
     "id": "wschod-slonca-w-dniu-dozynek",
     "title": "Wschód słońca w dniu dożynek",
     "author": "Suzanne Collins",
@@ -2457,6 +2876,26 @@
     ],
     "cover_url": "covers/wschod-slonca-w-dniu-dozynek.jpg",
     "notes": "Igrzyska śmierci #0.5 (Must Read)"
+  },
+  {
+    "id": "jadro-ciemnosci",
+    "title": "Jądro ciemności",
+    "author": "Joseph Conrad",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2026-06-30",
+    "end_date": "2026-07-02",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 368,
+    "language": "Polish",
+    "rating": null,
+    "genres": [
+      "Classics",
+      "Fiction"
+    ],
+    "cover_url": "covers/jadro-ciemnosci.jpg",
+    "notes": "Aleksandria, czyta Wiktor Zborowski"
   },
   {
     "id": "carls-doomsday-scenario",
@@ -2480,6 +2919,27 @@
     "notes": "Dungeon Crawler Carl Book 2 (Ace Hardcover)"
   },
   {
+    "id": "dzuma",
+    "title": "Dżuma",
+    "author": "Albert Camus",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2026-07-03",
+    "end_date": "2026-07-13",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 558,
+    "language": "Polish",
+    "rating": null,
+    "genres": [
+      "Classics",
+      "Fiction",
+      "Philosophy"
+    ],
+    "cover_url": "covers/dzuma.jpg",
+    "notes": "Aleksandria, czyta Adam Ferency"
+  },
+  {
     "id": "the-dungeon-anarchists-cookbook",
     "title": "The Dungeon Anarchist's Cookbook",
     "author": "Matt Dinniman",
@@ -2501,6 +2961,26 @@
     "notes": "Dungeon Crawler Carl Book 3 (Ace Hardcover)"
   },
   {
+    "id": "quo-vadis",
+    "title": "Quo vadis",
+    "author": "Henryk Sienkiewicz",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2026-07-14",
+    "end_date": "2026-08-11",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 1723,
+    "language": "Polish",
+    "rating": null,
+    "genres": [
+      "Classics",
+      "Historical Fiction"
+    ],
+    "cover_url": "covers/quo-vadis.jpg",
+    "notes": "Aleksandria, czyta Wiktor Zborowski"
+  },
+  {
     "id": "the-gate-of-the-feral-gods",
     "title": "The Gate of the Feral Gods",
     "author": "Matt Dinniman",
@@ -2520,6 +3000,26 @@
     ],
     "cover_url": "covers/the-gate-of-the-feral-gods.jpg",
     "notes": "Dungeon Crawler Carl Book 4 (Ace Hardcover)"
+  },
+  {
+    "id": "the-metamorphosis",
+    "title": "The Metamorphosis",
+    "author": "Franz Kafka",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2026-08-11",
+    "end_date": "2026-08-11",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 128,
+    "language": "English",
+    "rating": null,
+    "genres": [
+      "Classics",
+      "Fiction"
+    ],
+    "cover_url": "covers/the-metamorphosis.jpg",
+    "notes": "Gates of Imagination (YouTube), read by Arthur Lane"
   },
   {
     "id": "artemis",
@@ -2564,6 +3064,67 @@
     "notes": "Collins Classics"
   },
   {
+    "id": "harry-potter-and-the-goblet-of-fire-2",
+    "title": "Harry Potter and the Goblet of Fire",
+    "author": "J.K. Rowling",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2026-08-12",
+    "end_date": "2026-08-27",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 1254,
+    "language": "English",
+    "rating": null,
+    "genres": [
+      "Fantasy",
+      "Young Adult"
+    ],
+    "cover_url": "covers/harry-potter-and-the-goblet-of-fire-2.jpg",
+    "notes": "Harry Potter #4 (Pottermore Publishing, read by Stephen Fry)"
+  },
+  {
+    "id": "proces",
+    "title": "Proces",
+    "author": "Franz Kafka",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2026-08-28",
+    "end_date": "2026-09-02",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 463,
+    "language": "Polish",
+    "rating": null,
+    "genres": [
+      "Classics",
+      "Fiction"
+    ],
+    "cover_url": "covers/proces.jpg",
+    "notes": "Saga Egmont, czyta Janusz German"
+  },
+  {
+    "id": "podpalacz",
+    "title": "Podpalacz",
+    "author": "Wojciech Chmielarz",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2026-09-03",
+    "end_date": "2026-09-20",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 638,
+    "language": "Polish",
+    "rating": null,
+    "genres": [
+      "Crime",
+      "Mystery",
+      "Thriller"
+    ],
+    "cover_url": "covers/podpalacz.jpg",
+    "notes": "Komisarz Jakub Mortka #1 (Wydawnictwo Marginesy, czyta Andrzej Mastalerz)"
+  },
+  {
     "id": "oko-swiata",
     "title": "Oko świata",
     "author": "Robert Jordan",
@@ -2583,6 +3144,69 @@
     ],
     "cover_url": "covers/oko-swiata.jpg",
     "notes": "Koło Czasu #1 (Zysk i S-ka, oprawa twarda, tłum. Katarzyna Karłowska)"
+  },
+  {
+    "id": "farma-lalek",
+    "title": "Farma lalek",
+    "author": "Wojciech Chmielarz",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2026-09-21",
+    "end_date": "2026-09-25",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 756,
+    "language": "Polish",
+    "rating": null,
+    "genres": [
+      "Crime",
+      "Mystery",
+      "Thriller"
+    ],
+    "cover_url": "covers/farma-lalek.jpg",
+    "notes": "Komisarz Jakub Mortka #2 (Wydawnictwo Marginesy, czyta Janusz Zadura)"
+  },
+  {
+    "id": "przejecie",
+    "title": "Przejęcie",
+    "author": "Wojciech Chmielarz",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2026-09-26",
+    "end_date": "2026-09-30",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 833,
+    "language": "Polish",
+    "rating": null,
+    "genres": [
+      "Crime",
+      "Mystery",
+      "Thriller"
+    ],
+    "cover_url": "covers/przejecie.jpg",
+    "notes": "Komisarz Jakub Mortka #3 (Wydawnictwo Marginesy, czyta Janusz Zadura)"
+  },
+  {
+    "id": "osiedle-marzen",
+    "title": "Osiedle marzeń",
+    "author": "Wojciech Chmielarz",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2026-10-01",
+    "end_date": "2026-10-07",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 780,
+    "language": "Polish",
+    "rating": null,
+    "genres": [
+      "Crime",
+      "Mystery",
+      "Thriller"
+    ],
+    "cover_url": "covers/artur-osiedle-marzen.jpg",
+    "notes": "Komisarz Jakub Mortka #4 (Wydawnictwo Marginesy, czyta Janusz Zadura)"
   },
   {
     "id": "the-butchers-masquerade",
@@ -2606,6 +3230,69 @@
     "notes": "Dungeon Crawler Carl Book 5 (Ace Hardcover)"
   },
   {
+    "id": "cienie",
+    "title": "Cienie",
+    "author": "Wojciech Chmielarz",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2026-10-08",
+    "end_date": "2026-10-12",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 926,
+    "language": "Polish",
+    "rating": null,
+    "genres": [
+      "Crime",
+      "Mystery",
+      "Thriller"
+    ],
+    "cover_url": "covers/cienie.jpg",
+    "notes": "Komisarz Jakub Mortka #5 (Wydawnictwo Marginesy, czyta Janusz Zadura)"
+  },
+  {
+    "id": "dluga-noc",
+    "title": "Długa noc",
+    "author": "Wojciech Chmielarz",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2026-10-13",
+    "end_date": "2026-10-14",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 755,
+    "language": "Polish",
+    "rating": null,
+    "genres": [
+      "Crime",
+      "Mystery",
+      "Thriller"
+    ],
+    "cover_url": "covers/dluga-noc.jpg",
+    "notes": "Komisarz Jakub Mortka #6 (Wydawnictwo Marginesy, czyta Janusz Zadura)"
+  },
+  {
+    "id": "rytual",
+    "title": "Rytuał",
+    "author": "Wojciech Chmielarz",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2026-10-15",
+    "end_date": "2026-10-20",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 1023,
+    "language": "Polish",
+    "rating": null,
+    "genres": [
+      "Crime",
+      "Mystery",
+      "Thriller"
+    ],
+    "cover_url": "covers/rytual.jpg",
+    "notes": "Komisarz Jakub Mortka #7 (Wydawnictwo Marginesy, czyta Janusz Zadura)"
+  },
+  {
     "id": "the-eye-of-the-bedlam-bride",
     "title": "The Eye of the Bedlam Bride",
     "author": "Matt Dinniman",
@@ -2625,6 +3312,66 @@
     ],
     "cover_url": "covers/the-eye-of-the-bedlam-bride.jpg",
     "notes": "Dungeon Crawler Carl Book 6 (Ace Hardcover)"
+  },
+  {
+    "id": "harry-potter-and-the-half-blood-prince-2",
+    "title": "Harry Potter and the Half-Blood Prince",
+    "author": "J.K. Rowling",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2026-10-21",
+    "end_date": "2026-10-29",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 1231,
+    "language": "English",
+    "rating": null,
+    "genres": [
+      "Fantasy",
+      "Young Adult"
+    ],
+    "cover_url": "covers/harry-potter-and-the-half-blood-prince-2.jpg",
+    "notes": "Harry Potter #6 (Pottermore Publishing, read by Stephen Fry)"
+  },
+  {
+    "id": "harry-potter-and-the-deathly-hallows-2",
+    "title": "Harry Potter and the Deathly Hallows",
+    "author": "J.K. Rowling",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2026-10-30",
+    "end_date": "2026-11-09",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 1439,
+    "language": "English",
+    "rating": null,
+    "genres": [
+      "Fantasy",
+      "Young Adult"
+    ],
+    "cover_url": "covers/harry-potter-and-the-deathly-hallows-2.jpg",
+    "notes": "Harry Potter #7 (Pottermore Publishing, read by Stephen Fry)"
+  },
+  {
+    "id": "the-magicians-nephew",
+    "title": "The Magician's Nephew",
+    "author": "C.S. Lewis",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2026-11-10",
+    "end_date": "2026-11-13",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 236,
+    "language": "English",
+    "rating": null,
+    "genres": [
+      "Fantasy",
+      "Classics"
+    ],
+    "cover_url": "covers/the-magicians-nephew.jpg",
+    "notes": "The Chronicles of Narnia #1 (HarperAudio, read by Kenneth Branagh)"
   },
   {
     "id": "this-inevitable-ruin",
@@ -2648,6 +3395,46 @@
     "notes": "Dungeon Crawler Carl Book 7 (Ace Hardcover)"
   },
   {
+    "id": "the-lion-the-witch-and-the-wardrobe",
+    "title": "The Lion, the Witch and the Wardrobe",
+    "author": "C.S. Lewis",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2026-11-14",
+    "end_date": "2026-11-18",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 261,
+    "language": "English",
+    "rating": null,
+    "genres": [
+      "Fantasy",
+      "Classics"
+    ],
+    "cover_url": "covers/the-lion-the-witch-and-the-wardrobe.jpg",
+    "notes": "The Chronicles of Narnia #2 (HarperAudio, read by Michael York)"
+  },
+  {
+    "id": "the-horse-and-his-boy",
+    "title": "The Horse and His Boy",
+    "author": "C.S. Lewis",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2026-11-19",
+    "end_date": "2026-11-24",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 279,
+    "language": "English",
+    "rating": null,
+    "genres": [
+      "Fantasy",
+      "Classics"
+    ],
+    "cover_url": "covers/the-horse-and-his-boy.jpg",
+    "notes": "The Chronicles of Narnia #3 (HarperAudio, read by Alex Jennings)"
+  },
+  {
     "id": "prince-caspian",
     "title": "Prince Caspian",
     "author": "C.S. Lewis",
@@ -2665,7 +3452,87 @@
       "Classics"
     ],
     "cover_url": "covers/prince-caspian.jpg",
-    "notes": "Read by Lynn Redgrave"
+    "notes": "The Chronicles of Narnia #4 (HarperAudio, read by Lynn Redgrave)"
+  },
+  {
+    "id": "the-voyage-of-the-dawn-treader",
+    "title": "The Voyage of the Dawn Treader",
+    "author": "C.S. Lewis",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2026-11-27",
+    "end_date": "2026-12-01",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 350,
+    "language": "English",
+    "rating": null,
+    "genres": [
+      "Fantasy",
+      "Classics"
+    ],
+    "cover_url": "covers/the-voyage-of-the-dawn-treader.jpg",
+    "notes": "The Chronicles of Narnia #5 (HarperAudio, read by Derek Jacobi)"
+  },
+  {
+    "id": "the-silver-chair",
+    "title": "The Silver Chair",
+    "author": "C.S. Lewis",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2026-12-02",
+    "end_date": "2026-12-04",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 325,
+    "language": "English",
+    "rating": null,
+    "genres": [
+      "Fantasy",
+      "Classics"
+    ],
+    "cover_url": "covers/the-silver-chair.jpg",
+    "notes": "The Chronicles of Narnia #6 (HarperAudio, read by Jeremy Northam)"
+  },
+  {
+    "id": "harry-potter-and-the-chamber-of-secrets-3",
+    "title": "Harry Potter and the Chamber of Secrets",
+    "author": "J.K. Rowling",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2026-12-05",
+    "end_date": "2026-12-11",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 583,
+    "language": "English",
+    "rating": null,
+    "genres": [
+      "Fantasy",
+      "Young Adult"
+    ],
+    "cover_url": "covers/harry-potter-and-the-chamber-of-secrets-3.jpg",
+    "notes": "Harry Potter #2 (Pottermore Publishing, read by Stephen Fry)"
+  },
+  {
+    "id": "the-last-battle",
+    "title": "The Last Battle",
+    "author": "C.S. Lewis",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2026-12-12",
+    "end_date": "2026-12-12",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 289,
+    "language": "English",
+    "rating": null,
+    "genres": [
+      "Fantasy",
+      "Classics"
+    ],
+    "cover_url": "covers/the-last-battle.jpg",
+    "notes": "The Chronicles of Narnia #7 (HarperAudio, read by Patrick Stewart)"
   },
   {
     "id": "dzieci-ruiny",
@@ -2687,6 +3554,26 @@
     ],
     "cover_url": "covers/dzieci-ruiny.jpg",
     "notes": "Dzieci czasu #2 (Wydawnictwo Vesper, tłum. Tomasz Chyrzyński)"
+  },
+  {
+    "id": "harry-potter-and-the-prisoner-of-azkaban-4",
+    "title": "Harry Potter and the Prisoner of Azkaban",
+    "author": "J.K. Rowling",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-19",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 723,
+    "language": "English",
+    "rating": null,
+    "genres": [
+      "Fantasy",
+      "Young Adult"
+    ],
+    "cover_url": "covers/harry-potter-and-the-prisoner-of-azkaban-4.jpg",
+    "notes": "Harry Potter #3 (Pottermore Publishing, read by Stephen Fry)"
   },
   {
     "id": "of-all-the-sniffs-i-love-the-most",
