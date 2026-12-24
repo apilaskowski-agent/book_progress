@@ -705,4 +705,11 @@ input {
   .accordion-content {
     grid-template-columns: 1fr;
   }
+  .charts-grid {
+    padding: 0.9rem;
+    gap: 1rem;
+  }
+  .chart-card {
+    padding: 1rem;
+  }
 }

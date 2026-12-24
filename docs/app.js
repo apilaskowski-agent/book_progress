@@ -540,7 +540,89 @@ function baseTooltip(theme) {
     titleColor: theme.tooltipText,
     bodyColor: theme.tooltipText,
     borderColor: theme.gridColor,
-    borderWidth: 1
+    borderWidth: 1,
+    multiKeyBackground: theme.tooltipBg,
+    boxPadding: 4
+  };
+}
+
+const INT_AXIS_STEPS = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10];
+const FRAC_AXIS_STEPS = [1, 2, 2.5, 5, 10];
+
+function cleanFloat(num) {
+  return Number(num.toFixed(6));
+}
+
+function maxDatasetY(data) {
+  let max = 0;
+  for (const pt of data || []) {
+    const val = typeof pt === 'number' ? pt : pt?.y;
+    if (typeof val === 'number' && Number.isFinite(val) && val > max) max = val;
+  }
+  return max;
+}
+
+function niceAxisStep(maxVal, stepCount, integerOnly = false, zeroStep = 1) {
+  if (maxVal <= 0) return zeroStep;
+  const raw = maxVal / stepCount;
+  if (integerOnly && raw <= 1) return 1;
+
+  const exp = Math.floor(Math.log10(raw));
+  const base = 10 ** exp;
+  const mults = !integerOnly && raw < 1 ? FRAC_AXIS_STEPS : INT_AXIS_STEPS;
+
+  for (const m of mults) {
+    const rawCand = cleanFloat(m * base);
+    const cand = integerOnly ? Math.ceil(rawCand) : rawCand;
+    if (cand * stepCount >= maxVal - 1e-9) return cand;
+  }
+  const fallback = cleanFloat(10 * base);
+  return integerOnly ? Math.ceil(fallback) : fallback;
+}
+
+function axisStepPenalty(step) {
+  if (step <= 0) return 0;
+  const base = 10 ** Math.floor(Math.log10(step));
+  const norm = cleanFloat(step / base);
+  if (norm === 1 || norm === 2 || norm === 5 || norm === 10) return 0;
+  if (norm === 2.5) return 0.03;
+  if (norm === 1.5 || norm === 4 || norm === 8) return 0.06;
+  return 0.1;
+}
+
+function buildAlignedDualAxisSpec(maxPages, maxHours) {
+  let best = null;
+
+  for (const stepCount of [4, 5, 6]) {
+    const yStep = niceAxisStep(maxPages, stepCount, true, 10);
+    const hoursIntOnly = maxHours >= stepCount || maxHours <= 0;
+    const y1Step = niceAxisStep(maxHours, stepCount, hoursIntOnly, 1);
+    const yMax = cleanFloat(yStep * stepCount);
+    const y1Max = cleanFloat(y1Step * stepCount);
+
+    const yWaste = maxPages > 0 ? (yMax - maxPages) / yMax : 0;
+    const y1Waste = maxHours > 0 ? (y1Max - maxHours) / y1Max : 0;
+    const countPenalty = stepCount === 5 ? 0 : (stepCount === 4 ? 0.02 : 0.04);
+    const score = yWaste + y1Waste + axisStepPenalty(yStep) + axisStepPenalty(y1Step) + countPenalty;
+
+    if (!best || score < best.score) {
+      best = { score, stepCount, yStep, y1Step, yMax, y1Max };
+    }
+  }
+
+  const yTicks = [];
+  const y1Ticks = [];
+  for (let i = 0; i <= best.stepCount; i += 1) {
+    yTicks.push(cleanFloat(i * best.yStep));
+    y1Ticks.push(cleanFloat(i * best.y1Step));
+  }
+
+  return {
+    stepCount: best.stepCount,
+    yMax: best.yMax,
+    yTicks,
+    y1Max: best.y1Max,
+    y1Ticks
   };
 }
 
@@ -616,9 +698,24 @@ function renderDualAxisChart(key, canvasId, type, labels, pagesDataset, audioDat
     grid: { color: theme.gridColor },
     ticks: { color: theme.textColor, font: { size: 10 } }
   };
+  const dualAxisSpec = buildAlignedDualAxisSpec(
+    maxDatasetY(pagesDataset.data),
+    maxDatasetY(audioDataset.data)
+  );
   const tooltipConfig = {
     ...baseTooltip(theme),
-    ...(optionsOverride.tooltipCallbacks ? { callbacks: optionsOverride.tooltipCallbacks } : {})
+    callbacks: {
+      labelColor: (item) => {
+        const color = item.dataset.borderColor || item.dataset.backgroundColor;
+        return {
+          borderColor: color,
+          backgroundColor: color,
+          borderWidth: 0,
+          borderRadius: 2
+        };
+      },
+      ...(optionsOverride.tooltipCallbacks || {})
+    }
   };
   const chartData = labels ? { labels, datasets: [pagesDataset, audioDataset] } : { datasets: [pagesDataset, audioDataset] };
 
@@ -630,7 +727,18 @@ function renderDualAxisChart(key, canvasId, type, labels, pagesDataset, audioDat
       maintainAspectRatio: false,
       interaction: { mode: 'index', intersect: false },
       plugins: {
-        legend: { labels: { color: theme.textColor, font: { size: 11, weight: '600' } } },
+        legend: {
+          align: 'start',
+          labels: {
+            color: theme.textColor,
+            boxWidth: 12,
+            boxHeight: 12,
+            useBorderRadius: true,
+            borderRadius: 3,
+            padding: 12,
+            font: { size: 11, weight: '600' }
+          }
+        },
         tooltip: tooltipConfig
       },
       scales: {
@@ -638,17 +746,25 @@ function renderDualAxisChart(key, canvasId, type, labels, pagesDataset, audioDat
         y: {
           type: 'linear',
           position: 'left',
-          beginAtZero: true,
+          min: 0,
+          max: dualAxisSpec.yMax,
+          afterBuildTicks: (axis) => {
+            axis.ticks = dualAxisSpec.yTicks.map((value) => ({ value }));
+          },
           grid: { color: theme.gridColor },
-          ticks: { color: theme.textColor, font: { size: 10 } },
+          ticks: { color: theme.textColor, font: { size: 10 }, autoSkip: false },
           title: { display: true, text: 'Pages', color: '#38bdf8', font: { size: 11 } }
         },
         y1: {
           type: 'linear',
           position: 'right',
-          beginAtZero: true,
+          min: 0,
+          max: dualAxisSpec.y1Max,
+          afterBuildTicks: (axis) => {
+            axis.ticks = dualAxisSpec.y1Ticks.map((value) => ({ value }));
+          },
           grid: { drawOnChartArea: false },
-          ticks: { color: theme.textColor, font: { size: 10 } },
+          ticks: { color: theme.textColor, font: { size: 10 }, autoSkip: false },
           title: { display: true, text: 'Hours', color: '#a855f7', font: { size: 11 } }
         }
       }
@@ -673,7 +789,17 @@ function renderDonutChart(key, canvasId, labels, values, colors = DONUT_PALETTE)
       maintainAspectRatio: false,
       cutout: '65%',
       plugins: {
-        legend: { position: 'right', labels: { color: theme.textColor, boxWidth: 12, font: { size: 10 } } },
+        legend: {
+          position: 'right',
+          labels: {
+            color: theme.textColor,
+            boxWidth: 12,
+            boxHeight: 12,
+            useBorderRadius: true,
+            borderRadius: 3,
+            font: { size: 10 }
+          }
+        },
         tooltip: baseTooltip(theme)
       }
     }
@@ -740,7 +866,7 @@ function renderCharts() {
           title: (items) => (items.length ? toIsoDate(items[0].parsed.x) : ''),
           label: (item) => {
             const unit = item.dataset.yAxisID === 'y1' ? 'h' : ' pages';
-            return ` ${item.dataset.label}: ${item.parsed.y.toLocaleString()}${unit}`;
+            return `${item.dataset.label}: ${item.parsed.y.toLocaleString()}${unit}`;
           }
         }
       }

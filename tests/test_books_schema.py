@@ -204,6 +204,9 @@ class TestBooksSchema(unittest.TestCase):
         self.assertIn("encodeURIComponent(", js)
         self.assertIn("coverImg.src = b.cover_url || FALLBACK_COVER;", js)
         self.assertIn("function buildTimeAxisSpec(", js)
+        self.assertIn("function buildAlignedDualAxisSpec(", js)
+        self.assertIn("align: 'start'", js)
+        self.assertIn("multiKeyBackground: theme.tooltipBg", js)
         self.assertIn("afterBuildTicks:", js)
         self.assertIn("cubicInterpolationMode: 'monotone'", js)
 
