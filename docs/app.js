@@ -550,7 +550,7 @@ const INT_AXIS_STEPS = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10];
 const FRAC_AXIS_STEPS = [1, 2, 2.5, 5, 10];
 
 function cleanFloat(num) {
-  return Number(num.toFixed(6));
+  return num === 0 ? 0 : Number(num.toPrecision(12));
 }
 
 function maxDatasetY(data) {
