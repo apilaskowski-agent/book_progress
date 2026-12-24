@@ -1265,6 +1265,25 @@
     "notes": "MinaLima Illustrated Edition (Bloomsbury Hardcover)"
   },
   {
+    "id": "otchlan-ksiega-ii",
+    "title": "Otchłań. Księga II",
+    "author": "Peter V. Brett",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2025-01-01",
+    "end_date": "2025-01-03",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 854,
+    "language": "Polish",
+    "rating": null,
+    "genres": [
+      "Fantasy"
+    ],
+    "cover_url": "covers/otchlan-ksiega-ii.jpg",
+    "notes": "Cykl Demoniczny (Fabryka Słów, czyta Filip Kosior)"
+  },
+  {
     "id": "mroczna-wieza-i-roland",
     "title": "Mroczna Wieża I: Roland",
     "author": "Stephen King",
@@ -1326,6 +1345,26 @@
     ],
     "cover_url": "covers/lot-nad-kukulczym-gniazdem.jpg",
     "notes": "Wydawnictwo Albatros, tłum. Tomasz Mirkowicz"
+  },
+  {
+    "id": "metro-2033",
+    "title": "Metro 2033",
+    "author": "Dmitry Glukhovsky",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2025-01-04",
+    "end_date": "2025-01-22",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 1519,
+    "language": "Polish",
+    "rating": null,
+    "genres": [
+      "Sci-Fi",
+      "Post-Apocalyptic"
+    ],
+    "cover_url": "covers/metro-2033.jpg",
+    "notes": "Wydawnictwo Insignis, czyta Krzysztof Gosztyła"
   },
   {
     "id": "from-the-wizarding-archive",
@@ -1410,6 +1449,69 @@
     "notes": "Wydawnictwo Czarna Owca, tłum. Sławomir Paruszewski"
   },
   {
+    "id": "the-cuckoos-calling",
+    "title": "The Cuckoo's Calling",
+    "author": "Robert Galbraith",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2025-01-23",
+    "end_date": "2025-02-13",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 954,
+    "language": "English",
+    "rating": null,
+    "genres": [
+      "Mystery",
+      "Crime",
+      "Thriller"
+    ],
+    "cover_url": "covers/the-cuckoos-calling.jpg",
+    "notes": "Cormoran Strike #1 (Sphere, read by Robert Glenister)"
+  },
+  {
+    "id": "the-silkworm",
+    "title": "The Silkworm",
+    "author": "Robert Galbraith",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2025-02-14",
+    "end_date": "2025-02-19",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 1036,
+    "language": "English",
+    "rating": null,
+    "genres": [
+      "Mystery",
+      "Crime",
+      "Thriller"
+    ],
+    "cover_url": "covers/the-silkworm.jpg",
+    "notes": "Cormoran Strike #2 (Sphere, read by Robert Glenister)"
+  },
+  {
+    "id": "career-of-evil",
+    "title": "Career of Evil",
+    "author": "Robert Galbraith",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2025-02-20",
+    "end_date": "2025-02-23",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 1074,
+    "language": "English",
+    "rating": null,
+    "genres": [
+      "Mystery",
+      "Crime",
+      "Thriller"
+    ],
+    "cover_url": "covers/career-of-evil.jpg",
+    "notes": "Cormoran Strike #3 (Sphere, read by Robert Glenister)"
+  },
+  {
     "id": "fahrenheit-451",
     "title": "Fahrenheit 451",
     "author": "Ray Bradbury",
@@ -1431,6 +1533,48 @@
     "notes": "HarperVoyager Clothbound Hardcover"
   },
   {
+    "id": "lethal-white",
+    "title": "Lethal White",
+    "author": "Robert Galbraith",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2025-02-24",
+    "end_date": "2025-03-03",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 1350,
+    "language": "English",
+    "rating": null,
+    "genres": [
+      "Mystery",
+      "Crime",
+      "Thriller"
+    ],
+    "cover_url": "covers/lethal-white.jpg",
+    "notes": "Cormoran Strike #4 (Sphere, read by Robert Glenister)"
+  },
+  {
+    "id": "troubled-blood",
+    "title": "Troubled Blood",
+    "author": "Robert Galbraith",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2025-03-04",
+    "end_date": "2025-03-12",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 1911,
+    "language": "English",
+    "rating": null,
+    "genres": [
+      "Mystery",
+      "Crime",
+      "Thriller"
+    ],
+    "cover_url": "covers/troubled-blood.jpg",
+    "notes": "Cormoran Strike #5 (Sphere, read by Robert Glenister)"
+  },
+  {
     "id": "goraczka-ciboli",
     "title": "Gorączka Ciboli",
     "author": "James S.A. Corey",
@@ -1449,6 +1593,25 @@
     ],
     "cover_url": "covers/goraczka-ciboli.jpg",
     "notes": "Expanse #4 (Wydawnictwo MAG, oprawa twarda, tłum. Marek Pawelec)"
+  },
+  {
+    "id": "miecz-przeznaczenia",
+    "title": "Miecz przeznaczenia",
+    "author": "Andrzej Sapkowski",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2025-03-13",
+    "end_date": "2025-03-19",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 810,
+    "language": "Polish",
+    "rating": null,
+    "genres": [
+      "Fantasy"
+    ],
+    "cover_url": "covers/miecz-przeznaczenia.jpg",
+    "notes": "Wiedźmin (superNOWA / Fonopolis, słuchowisko)"
   },
   {
     "id": "the-two-towers",
@@ -1472,6 +1635,25 @@
     "notes": "The Lord of the Rings Part 2 (HarperCollins)"
   },
   {
+    "id": "ostatnie-zyczenie",
+    "title": "Ostatnie życzenie",
+    "author": "Andrzej Sapkowski",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2025-03-20",
+    "end_date": "2025-03-23",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 700,
+    "language": "Polish",
+    "rating": null,
+    "genres": [
+      "Fantasy"
+    ],
+    "cover_url": "covers/ostatnie-zyczenie.jpg",
+    "notes": "Wiedźmin (superNOWA / Fonopolis, słuchowisko)"
+  },
+  {
     "id": "a-philosophy-of-software-design",
     "title": "A Philosophy of Software Design",
     "author": "John Ousterhout",
@@ -1490,6 +1672,26 @@
     ],
     "cover_url": "covers/a-philosophy-of-software-design.jpg",
     "notes": "Yaknyam Press (1st Edition)"
+  },
+  {
+    "id": "narrenturm",
+    "title": "Narrenturm",
+    "author": "Andrzej Sapkowski",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2025-03-24",
+    "end_date": "2025-03-27",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 1430,
+    "language": "Polish",
+    "rating": null,
+    "genres": [
+      "Fantasy",
+      "Historical Fiction"
+    ],
+    "cover_url": "covers/narrenturm.jpg",
+    "notes": "Trylogia husycka #1 (superNOWA / Fonopolis, słuchowisko)"
   },
   {
     "id": "przeklety-krolik",
@@ -1532,6 +1734,26 @@
     ],
     "cover_url": "covers/bohater-wiekow.jpg",
     "notes": "Z mgły zrodzony #3 (Wydawnictwo MAG, wydanie jubileuszowe, tłum. Anna Studniarek)"
+  },
+  {
+    "id": "bozy-bojownicy",
+    "title": "Boży bojownicy",
+    "author": "Andrzej Sapkowski",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2025-03-28",
+    "end_date": "2025-04-11",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 1413,
+    "language": "Polish",
+    "rating": null,
+    "genres": [
+      "Fantasy",
+      "Historical Fiction"
+    ],
+    "cover_url": "covers/bozy-bojownicy.jpg",
+    "notes": "Trylogia husycka #2 (superNOWA / Fonopolis, słuchowisko)"
   },
   {
     "id": "stop-prawa",
@@ -1616,6 +1838,26 @@
     "notes": "Artefakty (Wydawnictwo MAG, tłum. Wojciech Szypuła)"
   },
   {
+    "id": "lux-perpetua",
+    "title": "Lux perpetua",
+    "author": "Andrzej Sapkowski",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2025-04-12",
+    "end_date": "2025-05-07",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 1371,
+    "language": "Polish",
+    "rating": null,
+    "genres": [
+      "Fantasy",
+      "Historical Fiction"
+    ],
+    "cover_url": "covers/lux-perpetua.jpg",
+    "notes": "Trylogia husycka #3 (superNOWA / Fonopolis, słuchowisko)"
+  },
+  {
     "id": "prochy-babilonu",
     "title": "Prochy Babilonu",
     "author": "James S.A. Corey",
@@ -1676,6 +1918,25 @@
     ],
     "cover_url": "covers/ksiaze.jpg",
     "notes": "Wydawnictwo Vesper, tłum. Czesław Nanke"
+  },
+  {
+    "id": "a-game-of-thrones",
+    "title": "A Game of Thrones",
+    "author": "George R.R. Martin",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2025-05-08",
+    "end_date": "2025-06-04",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 2026,
+    "language": "English",
+    "rating": null,
+    "genres": [
+      "Fantasy"
+    ],
+    "cover_url": "covers/a-game-of-thrones.jpg",
+    "notes": "A Song of Ice and Fire #1 (HarperVoyager, read by Roy Dotrice)"
   },
   {
     "id": "planeta-malp",
@@ -1758,6 +2019,25 @@
     ],
     "cover_url": "covers/imperium-ciszy.jpg",
     "notes": "Pożeracz Słońc #1 (Dom Wydawniczy Rebis)"
+  },
+  {
+    "id": "a-clash-of-kings",
+    "title": "A Clash of Kings",
+    "author": "George R.R. Martin",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2025-06-05",
+    "end_date": "2025-07-05",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 2232,
+    "language": "English",
+    "rating": null,
+    "genres": [
+      "Fantasy"
+    ],
+    "cover_url": "covers/a-clash-of-kings.jpg",
+    "notes": "A Song of Ice and Fire #2 (HarperVoyager, read by Roy Dotrice)"
   },
   {
     "id": "neuromancer",
@@ -2089,6 +2369,25 @@
     "notes": "Wydawnictwo Jaguar, tłum. Julia Szymczak"
   },
   {
+    "id": "wieza-jaskolki",
+    "title": "Wieża Jaskółki",
+    "author": "Andrzej Sapkowski",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2025-07-06",
+    "end_date": "2025-12-05",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 1116,
+    "language": "Polish",
+    "rating": null,
+    "genres": [
+      "Fantasy"
+    ],
+    "cover_url": "covers/wieza-jaskolki.jpg",
+    "notes": "Wiedźmin (superNOWA / Fonopolis, słuchowisko)"
+  },
+  {
     "id": "upadek-lewiatana",
     "title": "Upadek Lewiatana",
     "author": "James S.A. Corey",
@@ -2107,6 +2406,26 @@
     ],
     "cover_url": "covers/upadek-lewiatana.jpg",
     "notes": "Expanse #9 (Wydawnictwo MAG, oprawa twarda, tłum. Marek Pawelec)"
+  },
+  {
+    "id": "harry-potter-and-the-philosophers-stone-2",
+    "title": "Harry Potter and the Philosopher's Stone",
+    "author": "J.K. Rowling",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2025-12-06",
+    "end_date": "2025-12-11",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 505,
+    "language": "English",
+    "rating": null,
+    "genres": [
+      "Fantasy",
+      "Young Adult"
+    ],
+    "cover_url": "covers/harry-potter-and-the-philosophers-stone-2.jpg",
+    "notes": "Harry Potter #1 (Pottermore Publishing, read by Stephen Fry)"
   },
   {
     "id": "i-who-have-never-known-men",
@@ -2130,6 +2449,26 @@
     "notes": "Vintage Classics, trans. Ros Schwartz"
   },
   {
+    "id": "harry-potter-and-the-chamber-of-secrets-4",
+    "title": "Harry Potter and the Chamber of Secrets",
+    "author": "J.K. Rowling",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2025-12-12",
+    "end_date": "2025-12-14",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 583,
+    "language": "English",
+    "rating": null,
+    "genres": [
+      "Fantasy",
+      "Young Adult"
+    ],
+    "cover_url": "covers/harry-potter-and-the-chamber-of-secrets-4.jpg",
+    "notes": "Harry Potter #2 (Pottermore Publishing, read by Stephen Fry)"
+  },
+  {
     "id": "czerwony-swit",
     "title": "Czerwony świt",
     "author": "Pierce Brown",
@@ -2148,6 +2487,26 @@
     ],
     "cover_url": "covers/czerwony-swit.jpg",
     "notes": "Red Rising #1 (Wydawnictwo MAG)"
+  },
+  {
+    "id": "harry-potter-and-the-goblet-of-fire-3",
+    "title": "Harry Potter and the Goblet of Fire",
+    "author": "J.K. Rowling",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2025-12-15",
+    "end_date": "2025-12-21",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 1254,
+    "language": "English",
+    "rating": null,
+    "genres": [
+      "Fantasy",
+      "Young Adult"
+    ],
+    "cover_url": "covers/harry-potter-and-the-goblet-of-fire-3.jpg",
+    "notes": "Harry Potter #4 (Pottermore Publishing, read by Stephen Fry)"
   },
   {
     "id": "najazd-z-przeszlosci",
@@ -2216,7 +2575,7 @@
     "author": "J.K. Rowling",
     "format": "audiobook",
     "isbn": null,
-    "start_date": "2026-01-01",
+    "start_date": "2025-12-22",
     "end_date": "2026-01-05",
     "pages": null,
     "word_count": null,
