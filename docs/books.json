@@ -870,6 +870,44 @@
     "notes": "Expanse #2 (Wydawnictwo MAG, oprawa twarda, tłum. Marek Pawelec)"
   },
   {
+    "id": "krew-elfow",
+    "title": "Krew elfów",
+    "author": "Andrzej Sapkowski",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2024-06-20",
+    "end_date": "2024-06-24",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 747,
+    "language": "Polish",
+    "rating": null,
+    "genres": [
+      "Fantasy"
+    ],
+    "cover_url": "covers/krew-elfow.jpg",
+    "notes": "Wiedźmin #1 (superNOWA / Fonopolis, słuchowisko)"
+  },
+  {
+    "id": "czas-pogardy",
+    "title": "Czas pogardy",
+    "author": "Andrzej Sapkowski",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2024-06-25",
+    "end_date": "2024-06-29",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 812,
+    "language": "Polish",
+    "rating": null,
+    "genres": [
+      "Fantasy"
+    ],
+    "cover_url": "covers/czas-pogardy.jpg",
+    "notes": "Wiedźmin #2 (superNOWA / Fonopolis, słuchowisko)"
+  },
+  {
     "id": "koszmarny-karolek",
     "title": "Koszmarny Karolek",
     "author": "Francesca Simon",
@@ -911,6 +949,84 @@
     "notes": "Wydawnictwo Znak (oprawa twarda)"
   },
   {
+    "id": "chrzest-ognia",
+    "title": "Chrzest ognia",
+    "author": "Andrzej Sapkowski",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2024-06-30",
+    "end_date": "2024-07-05",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 841,
+    "language": "Polish",
+    "rating": null,
+    "genres": [
+      "Fantasy"
+    ],
+    "cover_url": "covers/chrzest-ognia.jpg",
+    "notes": "Wiedźmin #3 (superNOWA / Fonopolis, słuchowisko)"
+  },
+  {
+    "id": "pan-lodowego-ogrodu-tom-1",
+    "title": "Pan Lodowego Ogrodu. Tom 1",
+    "author": "Jarosław Grzędowicz",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2024-07-06",
+    "end_date": "2024-07-11",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 848,
+    "language": "Polish",
+    "rating": null,
+    "genres": [
+      "Fantasy",
+      "Sci-Fi"
+    ],
+    "cover_url": "covers/pan-lodowego-ogrodu-tom-1.jpg",
+    "notes": "Pan Lodowego Ogrodu #1 (Fabryka Słów, czyta Jacek Rozenek)"
+  },
+  {
+    "id": "sezon-burz",
+    "title": "Sezon burz",
+    "author": "Andrzej Sapkowski",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2024-07-12",
+    "end_date": "2024-07-24",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 810,
+    "language": "Polish",
+    "rating": null,
+    "genres": [
+      "Fantasy"
+    ],
+    "cover_url": "covers/sezon-burz.jpg",
+    "notes": "Wiedźmin (superNOWA / Fonopolis, słuchowisko)"
+  },
+  {
+    "id": "harry-potter-and-the-philosophers-stone-3",
+    "title": "Harry Potter and the Philosopher's Stone",
+    "author": "J.K. Rowling",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2024-07-25",
+    "end_date": "2024-07-26",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 505,
+    "language": "English",
+    "rating": null,
+    "genres": [
+      "Fantasy",
+      "Young Adult"
+    ],
+    "cover_url": "covers/harry-potter-and-the-philosophers-stone-3.jpg",
+    "notes": "Harry Potter #1 (Pottermore Publishing, read by Stephen Fry)"
+  },
+  {
     "id": "powiernik-mieczy",
     "title": "Powiernik mieczy",
     "author": "Kel Kade",
@@ -929,6 +1045,26 @@
     ],
     "cover_url": "covers/powiernik-mieczy.jpg",
     "notes": "Kroniki Mroku #1 (Fabryka Słów, tłum. Piotr Kucharski)"
+  },
+  {
+    "id": "harry-potter-and-the-chamber-of-secrets-5",
+    "title": "Harry Potter and the Chamber of Secrets",
+    "author": "J.K. Rowling",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2024-07-27",
+    "end_date": "2024-08-15",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 583,
+    "language": "English",
+    "rating": null,
+    "genres": [
+      "Fantasy",
+      "Young Adult"
+    ],
+    "cover_url": "covers/harry-potter-and-the-chamber-of-secrets-5.jpg",
+    "notes": "Harry Potter #2 (Pottermore Publishing, read by Stephen Fry)"
   },
   {
     "id": "off-to-be-the-wizard",
@@ -973,6 +1109,26 @@
     "notes": "Penguin / Michael Joseph (New Updated Edition)"
   },
   {
+    "id": "harry-potter-and-the-goblet-of-fire-4",
+    "title": "Harry Potter and the Goblet of Fire",
+    "author": "J.K. Rowling",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2024-08-16",
+    "end_date": "2024-08-29",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 1254,
+    "language": "English",
+    "rating": null,
+    "genres": [
+      "Fantasy",
+      "Young Adult"
+    ],
+    "cover_url": "covers/harry-potter-and-the-goblet-of-fire-4.jpg",
+    "notes": "Harry Potter #4 (Pottermore Publishing, read by Stephen Fry)"
+  },
+  {
     "id": "kwiaty-dla-algernona",
     "title": "Kwiaty dla Algernona",
     "author": "Daniel Keyes",
@@ -994,6 +1150,46 @@
     "notes": "Wehikuł czasu (Dom Wydawniczy Rebis, tłum. Krzysztof Sokołowski)"
   },
   {
+    "id": "harry-potter-and-the-order-of-the-phoenix-2",
+    "title": "Harry Potter and the Order of the Phoenix",
+    "author": "J.K. Rowling",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2024-08-30",
+    "end_date": "2024-09-07",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 1741,
+    "language": "English",
+    "rating": null,
+    "genres": [
+      "Fantasy",
+      "Young Adult"
+    ],
+    "cover_url": "covers/harry-potter-and-the-order-of-the-phoenix-2.jpg",
+    "notes": "Harry Potter #5 (Pottermore Publishing, read by Stephen Fry)"
+  },
+  {
+    "id": "harry-potter-and-the-half-blood-prince-3",
+    "title": "Harry Potter and the Half-Blood Prince",
+    "author": "J.K. Rowling",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2024-09-08",
+    "end_date": "2024-09-12",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 1231,
+    "language": "English",
+    "rating": null,
+    "genres": [
+      "Fantasy",
+      "Young Adult"
+    ],
+    "cover_url": "covers/harry-potter-and-the-half-blood-prince-3.jpg",
+    "notes": "Harry Potter #6 (Pottermore Publishing, read by Stephen Fry)"
+  },
+  {
     "id": "hormony",
     "title": "Hormony",
     "author": "Joy Hinson, Peter Raven",
@@ -1013,6 +1209,26 @@
     ],
     "cover_url": "covers/hormony.jpg",
     "notes": "Oxford Biology Primers (Wydawnictwo Naukowe PWN, tłum. Anna i Marek Binderowie)"
+  },
+  {
+    "id": "harry-potter-and-the-deathly-hallows-3",
+    "title": "Harry Potter and the Deathly Hallows",
+    "author": "J.K. Rowling",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2024-09-13",
+    "end_date": "2024-09-18",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 1439,
+    "language": "English",
+    "rating": null,
+    "genres": [
+      "Fantasy",
+      "Young Adult"
+    ],
+    "cover_url": "covers/harry-potter-and-the-deathly-hallows-3.jpg",
+    "notes": "Harry Potter #7 (Pottermore Publishing, read by Stephen Fry)"
   },
   {
     "id": "linia-oporu",
@@ -1140,6 +1356,84 @@
     "notes": "Z mgły zrodzony #2 (Wydawnictwo MAG, wydanie jubileuszowe, tłum. Anna Studniarek)"
   },
   {
+    "id": "kamienie-na-szaniec",
+    "title": "Kamienie na szaniec",
+    "author": "Aleksander Kamiński",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2024-09-19",
+    "end_date": "2024-10-30",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 348,
+    "language": "Polish",
+    "rating": null,
+    "genres": [
+      "Classics",
+      "History",
+      "Historical Fiction"
+    ],
+    "cover_url": "covers/kamienie-na-szaniec.jpg",
+    "notes": "Aleksandria, czyta Jerzy Zelnik"
+  },
+  {
+    "id": "malowany-czlowiek-ksiega-i",
+    "title": "Malowany człowiek. Księga I",
+    "author": "Peter V. Brett",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2024-10-31",
+    "end_date": "2024-11-06",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 748,
+    "language": "Polish",
+    "rating": null,
+    "genres": [
+      "Fantasy"
+    ],
+    "cover_url": "covers/malowany-czlowiek-ksiega-i.jpg",
+    "notes": "Cykl Demoniczny #1.1 (Fabryka Słów, czyta Filip Kosior)"
+  },
+  {
+    "id": "malowany-czlowiek-ksiega-ii",
+    "title": "Malowany człowiek. Księga II",
+    "author": "Peter V. Brett",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2024-11-07",
+    "end_date": "2024-11-09",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 460,
+    "language": "Polish",
+    "rating": null,
+    "genres": [
+      "Fantasy"
+    ],
+    "cover_url": "covers/malowany-czlowiek-ksiega-ii.jpg",
+    "notes": "Cykl Demoniczny #1.2 (Fabryka Słów, czyta Filip Kosior)"
+  },
+  {
+    "id": "pustynna-wlocznia-ksiega-i",
+    "title": "Pustynna włócznia. Księga I",
+    "author": "Peter V. Brett",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2024-11-10",
+    "end_date": "2024-11-15",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 734,
+    "language": "Polish",
+    "rating": null,
+    "genres": [
+      "Fantasy"
+    ],
+    "cover_url": "covers/pustynna-wlocznia-ksiega-i.jpg",
+    "notes": "Cykl Demoniczny #2.1 (Fabryka Słów, czyta Filip Kosior)"
+  },
+  {
     "id": "children-of-time",
     "title": "Children of Time",
     "author": "Adrian Tchaikovsky",
@@ -1159,6 +1453,25 @@
     ],
     "cover_url": "covers/children-of-time.jpg",
     "notes": "Children of Time #1 (Pan Books Paperback)"
+  },
+  {
+    "id": "pustynna-wlocznia-ksiega-ii",
+    "title": "Pustynna włócznia. Księga II",
+    "author": "Peter V. Brett",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2024-11-16",
+    "end_date": "2024-11-19",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 931,
+    "language": "Polish",
+    "rating": null,
+    "genres": [
+      "Fantasy"
+    ],
+    "cover_url": "covers/pustynna-wlocznia-ksiega-ii.jpg",
+    "notes": "Cykl Demoniczny #2.2 (Fabryka Słów, czyta Filip Kosior)"
   },
   {
     "id": "mechaniczna-pomarancza",
@@ -1182,6 +1495,63 @@
     "notes": "Vis-à-vis Etiuda (wydanie kieszonkowe), tłum. Robert Stiller"
   },
   {
+    "id": "wojna-w-blasku-dnia-ksiega-i",
+    "title": "Wojna w blasku dnia. Księga I",
+    "author": "Peter V. Brett",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2024-11-20",
+    "end_date": "2024-11-26",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 942,
+    "language": "Polish",
+    "rating": null,
+    "genres": [
+      "Fantasy"
+    ],
+    "cover_url": "covers/wojna-w-blasku-dnia-ksiega-i.jpg",
+    "notes": "Cykl Demoniczny #3.1 (Fabryka Słów, czyta Filip Kosior)"
+  },
+  {
+    "id": "wojna-w-blasku-dnia-ksiega-ii",
+    "title": "Wojna w blasku dnia. Księga II",
+    "author": "Peter V. Brett",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2024-11-27",
+    "end_date": "2024-12-01",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 722,
+    "language": "Polish",
+    "rating": null,
+    "genres": [
+      "Fantasy"
+    ],
+    "cover_url": "covers/wojna-w-blasku-dnia-ksiega-ii.jpg",
+    "notes": "Cykl Demoniczny #3.2 (Fabryka Słów, czyta Filip Kosior)"
+  },
+  {
+    "id": "tron-z-czaszek-ksiega-i",
+    "title": "Tron z Czaszek. Księga I",
+    "author": "Peter V. Brett",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2024-12-02",
+    "end_date": "2024-12-06",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 787,
+    "language": "Polish",
+    "rating": null,
+    "genres": [
+      "Fantasy"
+    ],
+    "cover_url": "covers/tron-z-czaszek-ksiega-i.jpg",
+    "notes": "Cykl Demoniczny #4.1 (Fabryka Słów, czyta Filip Kosior)"
+  },
+  {
     "id": "wrota-abaddona",
     "title": "Wrota Abaddona",
     "author": "James S.A. Corey",
@@ -1200,6 +1570,25 @@
     ],
     "cover_url": "covers/wrota-abaddona.jpg",
     "notes": "Expanse #3 (Wydawnictwo MAG, oprawa twarda, tłum. Marek Pawelec)"
+  },
+  {
+    "id": "tron-z-czaszek-ksiega-ii",
+    "title": "Tron z Czaszek. Księga II",
+    "author": "Peter V. Brett",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2024-12-07",
+    "end_date": "2024-12-12",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 735,
+    "language": "Polish",
+    "rating": null,
+    "genres": [
+      "Fantasy"
+    ],
+    "cover_url": "covers/tron-z-czaszek-ksiega-ii.jpg",
+    "notes": "Cykl Demoniczny #4.2 (Fabryka Słów, czyta Filip Kosior)"
   },
   {
     "id": "wladca-much",
@@ -1242,6 +1631,25 @@
     ],
     "cover_url": "covers/sztuka-wojenna.jpg",
     "notes": "Wydawnictwo Bellona, tłum. Monika Wiśniewska-Wyrwas, Sebastian Musielak"
+  },
+  {
+    "id": "otchlan-ksiega-i",
+    "title": "Otchłań. Księga I",
+    "author": "Peter V. Brett",
+    "format": "audiobook",
+    "isbn": null,
+    "start_date": "2024-12-13",
+    "end_date": "2024-12-24",
+    "pages": null,
+    "word_count": null,
+    "audio_length_minutes": 1081,
+    "language": "Polish",
+    "rating": null,
+    "genres": [
+      "Fantasy"
+    ],
+    "cover_url": "covers/otchlan-ksiega-i.jpg",
+    "notes": "Cykl Demoniczny #5.1 (Fabryka Słów, czyta Filip Kosior)"
   },
   {
     "id": "harry-potter-and-the-prisoner-of-azkaban",
