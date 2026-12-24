@@ -243,6 +243,20 @@ class TestBooksSchema(unittest.TestCase):
         missing_ids = js_ids - html_ids
         self.assertEqual(missing_ids, set(), f"app.js references missing HTML IDs: {missing_ids}")
 
+        # Verify accordion layout modifiers carry higher specificity than base .accordion-content
+        with open(os.path.join(DOCS_DIR, "style.css"), "r", encoding="utf-8") as f:
+            css = f.read()
+        base_pos = css.index(".accordion-content {")
+        for selector in (
+            ".accordion-content.charts-grid",
+            ".accordion-content.records-content",
+            ".accordion-content.compare-breakdown-content",
+            ".accordion-content.compare-chart-content",
+            ".accordion-content.shared-books-grid",
+        ):
+            self.assertIn(selector, css)
+            self.assertGreater(css.index(selector), base_pos)
+
 
 if __name__ == "__main__":
     unittest.main()

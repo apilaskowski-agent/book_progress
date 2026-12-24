@@ -132,6 +132,7 @@ function computeAnalytics(books, todayMs = getTodayUtcMs()) {
   let totalAudioMin = 0;
   let totalWords = 0;
   let totalPrintWords = 0;
+  let printPagesBookCount = 0;
   let printWordsBookCount = 0;
   let printCount = 0;
   let audioCount = 0;
@@ -171,7 +172,10 @@ function computeAnalytics(books, todayMs = getTodayUtcMs()) {
       totalPages += b.pages || 0;
       if (b.startMs < minPrintMs) minPrintMs = b.startMs;
       printDurations.push(b.durationDays);
-      if (b.pages) printRates.push(b.pages / b.durationDays);
+      if (b.pages) {
+        printPagesBookCount += 1;
+        printRates.push(b.pages / b.durationDays);
+      }
       if (b.word_count) {
         totalPrintWords += b.word_count;
         printWordsBookCount += 1;
@@ -323,7 +327,7 @@ function computeAnalytics(books, todayMs = getTodayUtcMs()) {
 
   const sumPrintDurationDays = printDurations.reduce((acc, d) => acc + d, 0);
   const dna = {
-    avgPagesPerBook: printCount > 0 ? Math.round(totalPages / printCount) : 0,
+    avgPagesPerBook: printPagesBookCount > 0 ? Math.round(totalPages / printPagesBookCount) : 0,
     avgWordsPerBook: printWordsBookCount > 0 ? Math.round(totalPrintWords / printWordsBookCount) : 0,
     avgWordsPerPage: totalPages > 0 && totalPrintWords > 0 ? Math.round(totalPrintWords / totalPages) : 0,
     meanBookPagesPerDay: printRates.length > 0 ? round1(printRates.reduce((a, c) => a + c, 0) / printRates.length) : 0,
@@ -347,7 +351,7 @@ function computeAnalytics(books, todayMs = getTodayUtcMs()) {
     const yrPages = yrPrints.reduce((s, b) => s + (b.pages || 0), 0);
     const yrWords = yrBooks.reduce((s, b) => s + (b.word_count || 0), 0);
     const yrAudioMin = yrAudios.reduce((s, b) => s + (b.audio_length_minutes || 0), 0);
-    const activeDays = getYearActiveDays(yr, minMs, anchorEndMs);
+    const activeDays = printCount > 0 ? getYearActiveDays(yr, minPrintMs, anchorEndMs) : 0;
     return {
       year: yr,
       books: yrBooks,
@@ -614,8 +618,8 @@ function applyTheme() {
   document.documentElement.setAttribute('data-theme', appState.theme);
   const icon = document.querySelector('.theme-icon');
   if (icon) icon.textContent = appState.theme === 'dark' ? '🌙' : '☀️';
-  if (appState.activeReader === COMPARE_MODE && appState.comparison) {
-    renderCompareChart();
+  if (appState.activeReader === COMPARE_MODE) {
+    if (appState.comparison) renderCompareChart();
   } else if (appState.analytics) {
     renderCharts();
   }
@@ -887,6 +891,10 @@ function renderBookDnaAndRecords() {
   const recordsGrid = document.getElementById('hall-of-fame-grid');
   if (!dnaGrid || !recordsGrid) return;
 
+  const finishExtra = kpis.audioCount > 0
+    ? ` • ${formatDuration(dna.avgAudioMin)} avg audio`
+    : (dna.avgWordsPerPage > 0 ? ` • ~${dna.avgWordsPerPage} w/page` : '');
+
   const dnaTiles = [
     {
       label: '📏 Avg Print Tome',
@@ -902,7 +910,7 @@ function renderBookDnaAndRecords() {
       label: '⏱️ Typical Finish Time',
       value: dna.medianFinishDays > 0 ? `${dna.medianFinishDays}d median` : '—',
       sub: dna.meanFinishDays > 0
-        ? `${dna.meanFinishDays}d avg${kpis.audioCount > 0 ? ` • ${formatDuration(dna.avgAudioMin)} avg audio` : ` • ~${dna.avgWordsPerPage} w/page`}`
+        ? `${dna.meanFinishDays}d avg${finishExtra}`
         : 'Days per completed title'
     },
     {
@@ -1019,13 +1027,14 @@ function matchesFilter(book) {
 function summarizeBooks(books, activeDays = 0, includeCalendarPace = true) {
   const parts = [`${books.length} title${books.length === 1 ? '' : 's'}`];
   const printBooks = books.filter((b) => b.format === 'book');
+  const pagedPrintBooks = printBooks.filter((b) => b.pages);
   const audioBooks = books.filter((b) => b.format === 'audiobook');
-  const pages = printBooks.reduce((sum, b) => sum + (b.pages || 0), 0);
+  const pages = pagedPrintBooks.reduce((sum, b) => sum + (b.pages || 0), 0);
   const words = books.reduce((sum, b) => sum + (b.word_count || 0), 0);
   const audioMin = audioBooks.reduce((sum, b) => sum + (b.audio_length_minutes || 0), 0);
 
-  if (pages > 0) {
-    const avgBookPages = Math.round(pages / printBooks.length);
+  if (pages > 0 && pagedPrintBooks.length > 0) {
+    const avgBookPages = Math.round(pages / pagedPrintBooks.length);
     const paceSuffix = includeCalendarPace && activeDays > 0
       ? ` • ${round1(pages / activeDays)}/day`
       : '';
@@ -1751,11 +1760,11 @@ function renderAuthorChart() {
   }
 
   const metricCfg = {
-    titles: { key: 'titles', label: 'Completed Titles', color: 'rgba(56, 189, 248, 0.85)', fmt: (v) => `${v} title${v === 1 ? '' : 's'}` },
-    words: { key: 'words', label: 'Words Read', color: 'rgba(16, 185, 129, 0.85)', fmt: (v) => `${formatCompactWords(v)} words` },
-    pages: { key: 'pages', label: 'Pages Read', color: 'rgba(245, 158, 11, 0.85)', fmt: (v) => `${v.toLocaleString()} pages` },
-    hours: { key: 'audioHours', label: 'Audio Hours', color: 'rgba(168, 85, 247, 0.85)', fmt: (v) => `${v}h audio` }
-  }[metric] || { key: 'titles', label: 'Completed Titles', color: 'rgba(56, 189, 248, 0.85)', fmt: (v) => String(v) };
+    titles: { key: 'titles', label: 'Completed Titles', color: 'rgba(56, 189, 248, 0.85)' },
+    words: { key: 'words', label: 'Words Read', color: 'rgba(16, 185, 129, 0.85)' },
+    pages: { key: 'pages', label: 'Pages Read', color: 'rgba(245, 158, 11, 0.85)' },
+    hours: { key: 'audioHours', label: 'Audio Hours', color: 'rgba(168, 85, 247, 0.85)' }
+  }[metric] || { key: 'titles', label: 'Completed Titles', color: 'rgba(56, 189, 248, 0.85)' };
 
   const ranked = [...authors]
     .filter((a) => a[metricCfg.key] > 0)
