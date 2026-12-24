@@ -7,7 +7,7 @@
   <meta name="description" content="Personal reading and audiobook analytics dashboard.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="apple-touch-icon" href="favicon.svg">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 </head>
 <body>
@@ -27,6 +27,10 @@
             <span class="reader-avatar" aria-hidden="true">K</span>
             <span class="reader-name">Kasia</span>
           </button>
+          <button type="button" class="reader-btn" data-reader="compare" aria-pressed="false">
+            <span class="reader-avatar" aria-hidden="true">⇄</span>
+            <span class="reader-name">Compare</span>
+          </button>
         </div>
         <span class="badge-sync" id="last-updated">Last entry: Loading...</span>
         <button id="theme-toggle" class="btn-icon" aria-label="Toggle theme">
@@ -35,109 +39,208 @@
       </div>
     </header>
 
-    <section class="kpis-grid" id="kpis-container">
-      <div class="kpi-card">
-        <div class="kpi-label">Total Completed</div>
-        <div class="kpi-value" id="kpi-books">-</div>
-        <div class="kpi-sub" id="kpi-books-sub">Print &amp; Audio</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Pages Read</div>
-        <div class="kpi-value" id="kpi-pages">-</div>
-        <div class="kpi-sub">Print &amp; E-Books</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Audio Listened</div>
-        <div class="kpi-value" id="kpi-audio">-</div>
-        <div class="kpi-sub">Audiobooks</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Words Consumed</div>
-        <div class="kpi-value" id="kpi-words">-</div>
-        <div class="kpi-sub">Across All Formats</div>
-      </div>
-    </section>
-
-    <section class="accordion-section" id="charts-section">
-      <div class="accordion-header">
-        <div class="accordion-title-wrap">
-          <span class="chart-header-icon">📊</span>
-          <h2 class="accordion-title">Reading Velocity &amp; Analytics</h2>
-          <span class="badge badge-accent">Interactive Plots</span>
+    <div id="reader-dashboard-view">
+      <section class="kpis-grid" id="kpis-container">
+        <div class="kpi-card">
+          <div class="kpi-label">Total Completed</div>
+          <div class="kpi-value" id="kpi-books">-</div>
+          <div class="kpi-sub" id="kpi-books-sub">Print &amp; Audio</div>
         </div>
-        <span class="accordion-toggle-icon">▼</span>
-      </div>
-      <div class="accordion-content charts-grid">
-        <div class="chart-card chart-card-wide">
-          <div class="chart-card-header">
-            <h3 class="chart-card-title">📈 Cumulative Growth Curve</h3>
-            <span class="chart-card-subtitle">Pages &amp; audio hours progression over time</span>
+        <div class="kpi-card">
+          <div class="kpi-label">Pages Read</div>
+          <div class="kpi-value" id="kpi-pages">-</div>
+          <div class="kpi-sub" id="kpi-pages-sub">Print &amp; E-Books</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Audio Listened</div>
+          <div class="kpi-value" id="kpi-audio">-</div>
+          <div class="kpi-sub" id="kpi-audio-sub">Audiobooks</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Words Consumed</div>
+          <div class="kpi-value" id="kpi-words">-</div>
+          <div class="kpi-sub" id="kpi-words-sub">Print &amp; E-Books</div>
+        </div>
+      </section>
+
+      <section class="accordion-section" id="records-section">
+        <div class="accordion-header">
+          <div class="accordion-title-wrap">
+            <span class="chart-header-icon">🏆</span>
+            <h2 class="accordion-title">Book DNA &amp; Personal Records</h2>
+            <span class="badge badge-accent">All-Time Highlights</span>
           </div>
-          <div class="canvas-wrapper">
-            <canvas id="cumulativeChart"></canvas>
+          <span class="accordion-toggle-icon">▼</span>
+        </div>
+        <div class="accordion-content records-content">
+          <div class="dna-grid" id="book-dna-grid"></div>
+          <div class="records-grid" id="hall-of-fame-grid"></div>
+        </div>
+      </section>
+
+      <section class="accordion-section" id="charts-section">
+        <div class="accordion-header">
+          <div class="accordion-title-wrap">
+            <span class="chart-header-icon">📊</span>
+            <h2 class="accordion-title">Reading Velocity &amp; Analytics</h2>
+            <span class="badge badge-accent">Interactive Plots</span>
+          </div>
+          <span class="accordion-toggle-icon">▼</span>
+        </div>
+        <div class="accordion-content charts-grid">
+          <div class="chart-card chart-card-wide">
+            <div class="chart-card-header">
+              <h3 class="chart-card-title">📈 Cumulative Growth Curve</h3>
+              <span class="chart-card-subtitle">Pages &amp; audio hours progression over time</span>
+            </div>
+            <div class="canvas-wrapper">
+              <canvas id="cumulativeChart"></canvas>
+            </div>
+          </div>
+
+          <div class="chart-card chart-card-wide">
+            <div class="chart-card-header chart-card-header-row">
+              <div>
+                <h3 class="chart-card-title" id="volume-chart-title">📊 Monthly Reading Volume</h3>
+                <span class="chart-card-subtitle" id="volume-chart-subtitle">Uniform daily distribution across reading dates</span>
+              </div>
+              <div class="chart-toggle" id="volume-mode-toggle" role="group" aria-label="Volume granularity">
+                <button type="button" class="mini-tab active" data-volume-mode="monthly">Monthly</button>
+                <button type="button" class="mini-tab" data-volume-mode="yearly">Yearly</button>
+              </div>
+            </div>
+            <div class="canvas-wrapper">
+              <canvas id="monthlyChart"></canvas>
+            </div>
+          </div>
+
+          <div class="chart-card chart-card-wide">
+            <div class="chart-card-header chart-card-header-row">
+              <div>
+                <h3 class="chart-card-title">✍️ Top Authors</h3>
+                <span class="chart-card-subtitle" id="author-chart-subtitle">Most-read authors &amp; discovery rate</span>
+              </div>
+              <div class="chart-toggle" id="author-metric-toggle" role="group" aria-label="Author ranking metric">
+                <button type="button" class="mini-tab active" data-author-metric="titles">Titles</button>
+                <button type="button" class="mini-tab" data-author-metric="words">Words</button>
+                <button type="button" class="mini-tab" data-author-metric="pages">Pages</button>
+                <button type="button" class="mini-tab" data-author-metric="hours" id="author-hours-tab">Hours</button>
+              </div>
+            </div>
+            <div class="canvas-wrapper canvas-authors">
+              <canvas id="authorChart"></canvas>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <h3 class="chart-card-title">🏷️ Top Genres</h3>
+              <span class="chart-card-subtitle">Distribution by category</span>
+            </div>
+            <div class="canvas-wrapper canvas-donut">
+              <canvas id="genreChart"></canvas>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <h3 class="chart-card-title">🎧 Format Split</h3>
+              <span class="chart-card-subtitle">Print / E-books vs Audiobooks</span>
+            </div>
+            <div class="canvas-wrapper canvas-donut">
+              <canvas id="formatChart"></canvas>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <h3 class="chart-card-title">🌐 Languages</h3>
+              <span class="chart-card-subtitle">Completed titles by language</span>
+            </div>
+            <div class="canvas-wrapper canvas-donut">
+              <canvas id="languageChart"></canvas>
+            </div>
           </div>
         </div>
+      </section>
 
-        <div class="chart-card chart-card-wide">
-          <div class="chart-card-header">
-            <h3 class="chart-card-title">📊 Monthly Reading Volume</h3>
-            <span class="chart-card-subtitle">Uniform daily distribution across reading dates</span>
+      <section class="controls-bar">
+        <div class="filter-tabs">
+          <button class="tab-btn active" data-filter="all">All (<span id="count-all">0</span>)</button>
+          <button class="tab-btn" data-filter="book">📖 Books (<span id="count-books">0</span>)</button>
+          <button class="tab-btn" data-filter="audiobook">🎧 Audiobooks (<span id="count-audio">0</span>)</button>
+        </div>
+        <div class="search-box">
+          <input type="text" id="search-input" placeholder="Search title, author, genre, ISBN..." aria-label="Search books">
+        </div>
+      </section>
+
+      <section id="yearly-sections-container"></section>
+    </div>
+
+    <div id="compare-view" class="view-hidden">
+      <section class="kpis-grid" id="compare-kpis-grid"></section>
+
+      <section class="accordion-section" id="compare-breakdown-section">
+        <div class="accordion-header">
+          <div class="accordion-title-wrap">
+            <span class="chart-header-icon">⚖️</span>
+            <h2 class="accordion-title">Numbers &amp; Speed Breakdown</h2>
+            <span class="badge badge-accent">Averages Till Today</span>
           </div>
-          <div class="canvas-wrapper">
-            <canvas id="monthlyChart"></canvas>
+          <span class="accordion-toggle-icon">▼</span>
+        </div>
+        <div class="accordion-content compare-breakdown-content" id="compare-breakdown-body"></div>
+      </section>
+
+      <section class="accordion-section" id="compare-chart-section">
+        <div class="accordion-header">
+          <div class="accordion-title-wrap">
+            <span class="chart-header-icon">📊</span>
+            <h2 class="accordion-title">Year-by-Year Head-to-Head</h2>
+            <span class="badge badge-accent">Print Speed &amp; Output</span>
+          </div>
+          <span class="accordion-toggle-icon">▼</span>
+        </div>
+        <div class="accordion-content compare-chart-content">
+          <div class="chart-card chart-card-wide">
+            <div class="chart-card-header chart-card-header-row">
+              <div>
+                <h3 class="chart-card-title" id="compare-chart-title">⚡ Yearly Print Speed &amp; Volume</h3>
+                <span class="chart-card-subtitle" id="compare-chart-subtitle">Daily pages/day pace per calendar year (till today)</span>
+              </div>
+              <div class="chart-toggle" id="compare-metric-toggle" role="group" aria-label="Comparison chart metric">
+                <button type="button" class="mini-tab active" data-compare-metric="pp_day">Pages/Day</button>
+                <button type="button" class="mini-tab" data-compare-metric="pages">Pages</button>
+                <button type="button" class="mini-tab" data-compare-metric="words">Words</button>
+                <button type="button" class="mini-tab" data-compare-metric="books">Print Books</button>
+              </div>
+            </div>
+            <div class="canvas-wrapper">
+              <canvas id="compareYearlyChart"></canvas>
+            </div>
           </div>
         </div>
+      </section>
 
-        <div class="chart-card">
-          <div class="chart-card-header">
-            <h3 class="chart-card-title">🏷️ Top Genres</h3>
-            <span class="chart-card-subtitle">Distribution by category</span>
+      <section class="accordion-section" id="compare-shared-section">
+        <div class="accordion-header">
+          <div class="accordion-title-wrap">
+            <span class="chart-header-icon">🤝</span>
+            <h2 class="accordion-title">Shared Print Books Pace</h2>
+            <span class="accordion-subtitle" id="compare-shared-subtitle">Same books completed by both readers</span>
           </div>
-          <div class="canvas-wrapper canvas-donut">
-            <canvas id="genreChart"></canvas>
-          </div>
+          <span class="accordion-toggle-icon">▼</span>
         </div>
-
-        <div class="chart-card">
-          <div class="chart-card-header">
-            <h3 class="chart-card-title">🎧 Format Split</h3>
-            <span class="chart-card-subtitle">Print / E-books vs Audiobooks</span>
-          </div>
-          <div class="canvas-wrapper canvas-donut">
-            <canvas id="formatChart"></canvas>
-          </div>
-        </div>
-
-        <div class="chart-card">
-          <div class="chart-card-header">
-            <h3 class="chart-card-title">🌐 Languages</h3>
-            <span class="chart-card-subtitle">Completed titles by language</span>
-          </div>
-          <div class="canvas-wrapper canvas-donut">
-            <canvas id="languageChart"></canvas>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="controls-bar">
-      <div class="filter-tabs">
-        <button class="tab-btn active" data-filter="all">All (<span id="count-all">0</span>)</button>
-        <button class="tab-btn" data-filter="book">📖 Books (<span id="count-books">0</span>)</button>
-        <button class="tab-btn" data-filter="audiobook">🎧 Audiobooks (<span id="count-audio">0</span>)</button>
-      </div>
-      <div class="search-box">
-        <input type="text" id="search-input" placeholder="Search title, author, genre, ISBN..." aria-label="Search books">
-      </div>
-    </section>
-
-    <section id="yearly-sections-container"></section>
+        <div class="accordion-content shared-books-grid" id="compare-shared-grid"></div>
+      </section>
+    </div>
 
     <footer class="footer">
       <p>Zero-build static tracker on GitHub Pages • Data in <code id="active-data-file">docs/books.json</code></p>
     </footer>
   </div>
 
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>

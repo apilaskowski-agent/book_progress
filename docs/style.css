@@ -186,6 +186,21 @@ input {
   box-shadow: 0 0 8px rgba(168, 85, 247, 0.35);
 }
 
+.reader-btn[data-reader="compare"].active {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(16, 185, 129, 0.42);
+}
+
+.reader-btn[data-reader="compare"].active .reader-avatar {
+  background: var(--accent-emerald);
+  color: #0f172a;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.35);
+}
+
+.view-hidden {
+  display: none !important;
+}
+
 .badge-sync {
   height: 38px;
   font-size: 0.75rem;
@@ -364,6 +379,47 @@ input {
   margin-bottom: 1rem;
 }
 
+.chart-card-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.chart-toggle {
+  display: inline-flex;
+  align-items: center;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-full);
+  padding: 3px;
+  gap: 2px;
+}
+
+.mini-tab {
+  appearance: none;
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 0.3rem 0.68rem;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+
+.mini-tab:hover {
+  color: var(--text-primary);
+}
+
+.mini-tab.active {
+  background: var(--accent-blue);
+  color: #0f172a;
+}
+
 .chart-card-title {
   font-size: 0.95rem;
   font-weight: 700;
@@ -382,8 +438,333 @@ input {
   height: 260px;
 }
 
+.canvas-authors {
+  height: 270px;
+}
+
 .canvas-donut {
   height: 220px;
+}
+
+/* Book DNA & Personal Records */
+.records-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.dna-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.dna-tile {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1rem;
+}
+
+.dna-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 0.25rem;
+}
+
+.dna-value {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.25;
+}
+
+.dna-sub {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  margin-top: 0.2rem;
+}
+
+.records-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.record-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 0.95rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  transition: var(--transition);
+}
+
+.record-card:hover {
+  border-color: var(--accent-blue);
+  transform: translateY(-1px);
+}
+
+.record-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.record-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.record-value {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--accent-blue);
+  line-height: 1.25;
+}
+
+.record-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.record-sub {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+}
+
+/* Head-to-Head Compare View */
+.compare-kpi-versus {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.compare-val-artur {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--accent-blue);
+}
+
+.compare-val-kasia {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--accent-purple);
+}
+
+.compare-vs-divider {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.compare-breakdown-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.compare-group {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.15rem;
+}
+
+.compare-group-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 0.65rem;
+  margin-bottom: 0.65rem;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.compare-col-artur {
+  color: var(--accent-blue);
+}
+
+.compare-col-kasia {
+  color: var(--accent-purple);
+}
+
+.compare-row {
+  padding: 0.55rem 0;
+  border-bottom: 1px dashed rgba(100, 116, 139, 0.22);
+}
+
+.compare-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0.15rem;
+}
+
+.compare-row-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.compare-side-left {
+  text-align: left;
+}
+
+.compare-side-right {
+  text-align: right;
+}
+
+.compare-metric-name {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.compare-primary {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.compare-primary.is-leader-artur {
+  color: var(--accent-blue);
+}
+
+.compare-primary.is-leader-kasia {
+  color: var(--accent-purple);
+}
+
+.compare-secondary {
+  display: block;
+  font-size: 0.73rem;
+  color: var(--text-muted);
+}
+
+.compare-bar-track {
+  display: flex;
+  height: 5px;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  background: var(--bg-tertiary);
+  margin-top: 0.4rem;
+  gap: 2px;
+}
+
+.compare-bar-artur {
+  background: var(--accent-blue);
+  height: 100%;
+  border-radius: var(--radius-full) 0 0 var(--radius-full);
+}
+
+.compare-bar-kasia {
+  background: var(--accent-purple);
+  height: 100%;
+  border-radius: 0 var(--radius-full) var(--radius-full) 0;
+}
+
+.compare-chart-content {
+  display: block;
+}
+
+.shared-books-grid {
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+
+.shared-book-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 0.95rem;
+  display: flex;
+  gap: 0.85rem;
+  align-items: center;
+}
+
+.shared-cover-wrap {
+  width: 48px;
+  height: 72px;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--bg-tertiary);
+}
+
+.shared-cover-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.shared-book-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.shared-book-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.shared-book-meta {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-bottom: 0.4rem;
+}
+
+.shared-paces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.pace-chip-artur {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius-full);
+  background: rgba(56, 189, 248, 0.14);
+  color: var(--accent-blue);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+}
+
+.pace-chip-kasia {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius-full);
+  background: rgba(168, 85, 247, 0.14);
+  color: var(--accent-purple);
+  border: 1px solid rgba(168, 85, 247, 0.28);
+}
+
+.pace-chip-winner {
+  box-shadow: 0 0 0 1px currentColor;
 }
 
 /* Accordions */
@@ -679,6 +1060,15 @@ input {
   .canvas-wrapper {
     height: 220px;
   }
+  .canvas-authors {
+    height: 250px;
+  }
+  .dna-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .records-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 640px) {
@@ -704,6 +1094,19 @@ input {
   }
   .accordion-content {
     grid-template-columns: 1fr;
+  }
+  .dna-grid,
+  .records-grid {
+    grid-template-columns: 1fr;
+  }
+  .compare-row-line {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0.25rem 0.5rem;
+  }
+  .compare-metric-name {
+    grid-column: 1 / -1;
+    order: -1;
+    text-align: center;
   }
   .charts-grid {
     padding: 0.9rem;

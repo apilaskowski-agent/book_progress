@@ -175,20 +175,41 @@ class TestBooksSchema(unittest.TestCase):
             'id="reader-switcher"',
             'data-reader="artur"',
             'data-reader="kasia"',
+            'data-reader="compare"',
             'id="logo-subtitle"',
             'id="active-data-file"',
+            'id="reader-dashboard-view"',
             'id="kpi-books"',
+            'id="kpi-books-sub"',
             'id="kpi-pages"',
+            'id="kpi-pages-sub"',
             'id="kpi-audio"',
+            'id="kpi-audio-sub"',
             'id="kpi-words"',
+            'id="kpi-words-sub"',
+            'id="records-section"',
+            'id="book-dna-grid"',
+            'id="hall-of-fame-grid"',
             'id="last-updated"',
             'id="theme-toggle"',
             'id="yearly-sections-container"',
             'id="cumulativeChart"',
             'id="monthlyChart"',
+            'data-volume-mode="monthly"',
+            'data-volume-mode="yearly"',
+            'id="authorChart"',
+            'data-author-metric="titles"',
+            'data-author-metric="words"',
+            'data-author-metric="pages"',
+            'data-author-metric="hours"',
             'id="genreChart"',
             'id="formatChart"',
             'id="languageChart"',
+            'id="compare-view"',
+            'id="compare-kpis-grid"',
+            'id="compare-breakdown-body"',
+            'id="compareYearlyChart"',
+            'id="compare-shared-grid"',
         ):
             self.assertIn(hook, html)
 
@@ -205,10 +226,22 @@ class TestBooksSchema(unittest.TestCase):
         self.assertIn("coverImg.src = b.cover_url || FALLBACK_COVER;", js)
         self.assertIn("function buildTimeAxisSpec(", js)
         self.assertIn("function buildAlignedDualAxisSpec(", js)
+        self.assertIn("function computePersonalRecords(", js)
+        self.assertIn("function computeComparison(", js)
+        self.assertIn("function renderAuthorChart(", js)
+        self.assertIn("function renderCompareChart(", js)
+        self.assertIn("DAYS_PER_YEAR = 365.25", js)
         self.assertIn("align: 'start'", js)
         self.assertIn("multiKeyBackground: theme.tooltipBg", js)
         self.assertIn("afterBuildTicks:", js)
         self.assertIn("cubicInterpolationMode: 'monotone'", js)
+
+        # Verify every getElementById('...') in app.js resolves to an actual id="..." in index.html
+        import re
+        html_ids = set(re.findall(r'id="([^"]+)"', html))
+        js_ids = set(re.findall(r"getElementById\('([^']+)'\)", js))
+        missing_ids = js_ids - html_ids
+        self.assertEqual(missing_ids, set(), f"app.js references missing HTML IDs: {missing_ids}")
 
 
 if __name__ == "__main__":

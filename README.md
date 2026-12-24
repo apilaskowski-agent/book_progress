@@ -12,9 +12,9 @@ A zero-build personal reading and audiobook tracker hosted statically on **GitHu
 ## ✨ Highlights
 
 - **Zero-Build Static Architecture**: `docs/` is 100% self-contained. `docs/app.js` reads `docs/books.json` (or `docs/books-kasia.json`) directly and computes KPIs, uniform daily reading spread, and Chart.js visualizations client-side in `<1 ms` — no build artifacts or duplicated JSON payloads in Git.
-- **Multi-Reader Profile Switcher**: Toggle between **Artur** (`docs/books.json`, default) and **Kasia** (`docs/books-kasia.json`) right from the header, with bookmarkable `?reader=kasia` URL query parameter support.
+- **Multi-Reader & Head-to-Head Switcher**: Toggle between **Artur** (`docs/books.json`, default), **Kasia** (`docs/books-kasia.json`), and a **Compare** tab (`?reader=compare`) for side-by-side reading speed, volume, yearly pace, and shared-book head-to-head comparisons.
 - **Print Books & Audiobooks**: Tracks both page counts and word counts for print/e-books alongside duration (`hours & minutes`) for audiobooks, plus ISBNs, languages, ratings, and locally cached cover thumbnails (`docs/covers/`).
-- **Interactive Analytics**: Cumulative dual-axis growth curve, uniform monthly reading volume bars, top genres, format split, and language distribution with dark/light theme support.
+- **Interactive Analytics & Personal Records**: All-time yearly & daily averages (till today), Book DNA & Hall-of-Fame superlatives, cumulative dual-axis growth curve, monthly/yearly reading volume toggle, top authors leaderboard & discovery rate, top genres, format split, and language distribution with dark/light theme support.
 
 ---
 
